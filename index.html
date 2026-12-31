@@ -12,6 +12,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,9vw,44px);line-height:1;letter-spaci
 @media print{header,nav,aside,.noPrint,#toast,button{display:none!important}.scrap{break-inside:avoid}*{animation:none!important}body,#app{background:white}}
 .post .letter{max-width:330px}.post .btn{font-size:16px}.post .letter em{font-size:clamp(16px,4vw,25px)}.card .letter{pointer-events:none}.chip:disabled{opacity:.5;cursor:default}.home section{min-width:0}.post .letter{margin-block:14%}.menu{overflow:auto}#app>aside{min-height:calc(100vh - 94px)}.scrap h2{overflow-wrap:anywhere}
 @media(min-width:760px){.post .letter strong{font-size:32px}.mini .letter strong{font-size:15px}}
+.mailBusy{overflow:hidden}.mailStage{position:fixed;inset:0;z-index:999;touch-action:none;overflow:hidden}.mailStage .letter{max-width:none;isolation:isolate}.mailStage .letter:before,.mailStage .letter:after{z-index:2}.mailStage .letter strong{font-size:clamp(15px,4vw,27px)}.mailSheet{position:absolute;border:1.6px solid var(--ink);border-radius:15px;overflow:hidden;transform-origin:top left;display:grid;place-items:center;padding:8px;z-index:0}.mailSheet .art{max-height:100%;min-height:0}.pocket{position:absolute;inset:0;background:var(--mail);clip-path:polygon(0 3%,50% 65%,100% 3%,100% 100%,0 100%);z-index:1}.mailStage .letter i{background:var(--mail);filter:brightness(.93)}.mailStage .letter i:after{background:linear-gradient(#fff4,#fff1),var(--mail)}.card:has(.letter):active{transform:none}.card:has(.letter):hover{opacity:1}
+.deck{display:flex;flex-direction:column;min-width:0;gap:12px}.deck .card{margin:0;width:100%;flex:1}.shuffleBar,.shuffleHead,.shuffle{display:flex;align-items:center;justify-content:center;gap:9px}.shuffleHead{justify-content:space-between;margin:0 0 16px}.shuffleHead .back{margin:0;flex-shrink:0}.shuffle{font:bold 14px Arial;min-height:44px;padding:0 13px;border-radius:28px;border:1.4px solid var(--ink);background:#fffdf6}.shuffle span{font-size:11px;font-weight:500;white-space:nowrap}.shuffle .icon{width:19px;height:19px}.shuffle:hover .icon{transform:rotate(180deg)}.shuffle:disabled{opacity:.55;cursor:default}.deck:not(.wide) .shuffleBar{flex-direction:column;gap:3px}.deck:not(.wide) .shuffle{font-size:13px;width:100%;gap:5px;padding:0 3px}.deck .undo{min-height:30px}.wide .shuffle{flex:1}.undo{min-height:44px;padding:0 5px}.shuffleHead{flex-wrap:wrap}.shuffleHead .shuffleBar{gap:4px}
 </style>
 <body><div id="app">
 <header><button class="logo" onclick="go(0)">Live a<i>Little.</i></button><button id="burger" aria-label="Menu" aria-expanded="false" onclick="toggle()"><b></b><b></b></button></header>
@@ -866,7 +868,7 @@ function toggle(on=menu.hidden){menu.hidden=!on;main.inert=nav.inert=on;burger.s
 menu.innerHTML='<div class="k">The little menu</div>'+['Today','Postbox','My journal','Preferences'].map((n,i)=>'<button onclick="go('+i+')">'+n+' ↗</button>').join('')+'<p class="quote red">There’s a whole world out there.<br>Go and have a look.</p>'
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
 burger.onclick=()=>toggle()
-function show(html){main.innerHTML=html;window.scrollTo(0,0);if(!state.motion)main.animate([{opacity:.3,transform:'translateY(12px)'},{}],{duration:280})}
+function show(html){main.innerHTML=html;window.scrollTo(0,0);if(!state.motion&&!document.body.classList.contains('mailBusy'))main.animate([{opacity:.3,transform:'translateY(12px)'},{}],{duration:280})}
 function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function calendarFile(){
 let d=state.plans[current.id].replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
@@ -892,7 +894,7 @@ function importState(s){
 if(s.mail&&!Object.keys(s.mail).every(k=>/^[012]_\d{4}-\d\d-\d\d$/.test(k)))throw Error()
 if(s.plans&&!Object.entries(s.plans).every(([id,d])=>Object.hasOwn(by,id)&&/^\d{4}-\d\d-\d\d$/.test(d)))throw Error()
 if(!Array.isArray(s.entries)||!s.entries.every(e=>Object.hasOwn(by,e.id)&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&typeof e.note==='string'&&(!e.shots||Array.isArray(e.shots)&&e.shots.every(x=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(x)))))throw Error()
-if(s.mail&&!Object.values(s.mail).every(m=>Object.hasOwn(by,m.id)&&Array.isArray(m.seen)&&Number.isInteger(m.used)))throw Error()
+if(s.mail&&!Object.values(s.mail).every(m=>Object.hasOwn(by,m.id)&&(!m.previous||(Object.hasOwn(by,m.previous.id)&&Number.isInteger(m.previous.used)))&&Array.isArray(m.seen)&&Number.isInteger(m.used)))throw Error()
 for(let k of ['prefs','avoid','needs'])if(s[k]&&!Array.isArray(s[k]))throw Error()
 let mail=s.mail||{}
 if(!s.mail)for(let [id,d] of Object.entries(s.plans||{})){let k=by[id].r+'_'+d;if(!mail[k])mail[k]={id,seen:[id],used:0,open:true}}
@@ -926,7 +928,13 @@ if(i===0)today();if(i===1)postbox();if(i===2)journal();if(i===3)profile()}
 const envelope='<div class="letter"><em>Live a Little.</em><i></i><strong>L</strong></div>'
 function card(b,large){
 let m=state.mail[b.key],a=m?.open&&by[m.id],r=b.i
-return `<button class="card ${large?'post':'mini'}" style="${a?bg(a):'background:'+colours[r]+';color:'+(r===2?'#fff9e8':'#202a24')};--mail:${['#f594aa','#efb638','#7196ef'][r]}" onclick="unseal(this,${r},'${b.key}')"><div class="flex"><small>${['This week','This month',b.start.getMonth()?'July – December':'January – June'][r]}</small>${large?'<span class="pill">'+(m?.done?'Stamped':a?meta(a):'Sealed')+'</span>':''}</div>${a?image(a):envelope}<${large?'h1':'h3'}>${a?a.t:titles[r]+'.'}</${large?'h1':'h3'}><div class="${large?'btn':'flex'}">${m?.done?'Read memory':a?'View adventure':'Break the seal'}${icon(4)}</div></button>`}
+let face=`<button class="card ${large?'post':'mini'}" style="${a?bg(a):'background:'+colours[r]+';color:'+(r===2?'#fff9e8':'#202a24')};--mail:${['#f594aa','#efb638','#7196ef'][r]}" onclick="unseal(this,${r},'${b.key}')"><div class="flex"><small>${['This week','This month',b.start.getMonth()?'July – December':'January – June'][r]}</small>${large?'<span class="pill">'+(m?.done?'Stamped':a?meta(a):'Sealed')+'</span>':''}</div>${a?image(a):envelope}<${large?'h1':'h3'}>${a?a.t:titles[r]+'.'}</${large?'h1':'h3'}><div class="${large?'btn':'flex'}">${m?.done?'Read memory':a?'View adventure':'Break the seal'}${icon(4)}</div></button>`
+if(!a||m.done)return face
+return `<div class="deck ${large?'wide':''}" data-deck="${b.key}">${face}${shuffleBar(b.key)}</div>`}
+function shuffleBar(k){
+let m=state.mail[k],n=limit(by[m.id].r)-m.used
+return `<div class="shuffleBar"><button class="shuffle" onclick="swap(false,'${k}')" ${n>0?'':'disabled'}>${icon(5)} Shuffle <span>${n} left</span></button>${m.previous?`<button class="undo link" onclick="undoShuffle('${k}')">Undo</button>`:''}</div>`}
+
 function today(){
 let boxes=box()
 show(`<div class="k">Today · ${fmt(new Date())}</div><div class="home"><section>${card(boxes[0],true)}</section><section><div class="bar"><h2>Think a little bigger.</h2><button class="link" onclick="go(1)">Postbox</button></div><div class="grid">${card(boxes[1])+card(boxes[2])}</div>${!state.setup?'<div class="banner"><h2>Make it yours.</h2><p>Tell us what you love, your budget and anything to avoid.</p><br>'+btn('Personalise my post','go(3)')+'</div>':'<p class="quote">When was the last time you did something for the first time?</p>'}</section></div>${new Date().getMonth()===11&&state.entries.some(e=>+e.date.slice(0,4)===new Date().getFullYear())?btn('Your year in pictures','year=new Date().getFullYear();go(2);review()'):''}`)}
@@ -935,10 +943,54 @@ if(box()[r].key!==k)return go(0)
 let m=state.mail[k]
 if(m?.open)return detail(k)
 if(!m){let a=pick(r,[]);if(!a)return notify('No matches. Adjust preferences in You.');m=state.mail[k]={id:a.id,seen:[a.id],used:0}}
-el.disabled=true;el.querySelector('.letter').classList.add('opening');let v=session
 m.open=true;save()
-if(!state.motion)await new Promise(ok=>setTimeout(ok,1050))
-if(session===v&&el.isConnected){if(menu.hidden)detail(k);else{el.disabled=false;el.querySelector('.letter').classList.remove('opening')}}}
+if(state.motion||!el.animate)return detail(k)
+const source=el.querySelector('.letter'),rect=source.getBoundingClientRect(),style=getComputedStyle(source)
+const layer=document.createElement('div'),env=source.cloneNode(true),a=by[m.id]
+layer.className='mailStage'
+layer.style.setProperty('--mail',colours[r])
+env.style.cssText='animation:none;position:absolute;margin:0;width:'+source.offsetWidth+'px;height:'+source.offsetHeight+'px;left:'+(rect.left+(rect.width-source.offsetWidth)/2)+'px;top:'+(rect.top+(rect.height-source.offsetHeight)/2)+'px;transform:'+style.transform+';--mail:'+style.getPropertyValue('--mail')
+env.querySelector('em').remove()
+env.insertAdjacentHTML('beforeend','<div class="pocket"></div>')
+layer.append(env);document.body.append(layer)
+source.style.visibility='hidden'
+const animate=(node,frames,duration,delay=0,easing='cubic-bezier(.22,.75,.22,1)')=>node.animate(frames,{duration,delay,easing,fill:'both'})
+const w=source.offsetWidth,h=source.offsetHeight
+const dx=innerWidth/2-rect.left-rect.width/2,dy=innerHeight*.54-rect.top-rect.height/2
+const scale=Math.min(2.4,innerWidth*.7/w,innerHeight*.35/h,320/w)
+const centre='translate('+dx+'px,'+dy+'px) scale('+scale+')'
+const sheet=document.createElement('div')
+sheet.className='mailSheet';sheet.style.cssText=bg(a)+';width:'+w*.92+'px;height:'+h*.91+'px;left:'+w*.04+'px;top:'+h*.05+'px'
+sheet.innerHTML=image(a);env.prepend(sheet)
+document.body.classList.add('mailBusy')
+try{
+animate(layer,[{backgroundColor:'rgba(250,246,234,0)'},{backgroundColor:'#faf6ea'}],310)
+animate(env,[{transform:style.transform},{transform:centre}],355)
+animate(env.querySelector('strong'),[{opacity:1,transform:'rotate(0)'},{opacity:0,transform:'translateY(-28%) rotate(-16deg) scale(1.13)'}],205,175)
+const flap=env.querySelector('i')
+animate(flap,[{transform:'perspective(750px) rotateX(0)'},{transform:'perspective(750px) rotateX(174deg)'}],340,275,'cubic-bezier(.45,0,.2,1)')
+animate(flap,[{zIndex:3},{zIndex:-1}],1,410)
+const slide=animate(sheet,[{transform:'translateY(0)'},{transform:'translateY(-65%)'}],405,440)
+await slide.finished
+const start=sheet.getBoundingClientRect()
+el.disabled=true
+layer.append(sheet)
+slide.cancel()
+sheet.style.cssText=bg(a)+';position:fixed;left:'+start.left+'px;top:'+start.top+'px;width:'+start.width+'px;height:'+start.height+'px;z-index:6'
+detail(k)
+const target=main.querySelector('.pic'),end=target.getBoundingClientRect()
+target.style.visibility='hidden'
+animate(env,[{transform:centre,opacity:1},{transform:centre+' translateY(36%)',opacity:0}],270)
+animate(layer,[{backgroundColor:'#faf6ea'},{backgroundColor:'rgba(250,246,234,0)'}],350)
+await animate(sheet,[{transform:'none'},{transform:'translate('+(end.left-start.left)+'px,'+(end.top-start.top)+'px) scale('+(end.width/start.width)+','+(end.height/start.height)+')'}],405,0,'cubic-bezier(.32,.08,.18,1)').finished
+target.style.visibility=''
+target.replaceChildren(sheet.firstElementChild)
+}finally{
+layer.remove();document.body.classList.remove('mailBusy')
+source.style.visibility=''
+const pic=main.querySelector('.pic');if(pic)pic.style.visibility=''
+if(el.isConnected&&current!==a)detail(k)
+}}
 function openPost(i){
 let b=box()[i]
 if(state.mail[b.key]?.open)return detail(b.key)
@@ -953,16 +1005,40 @@ setInterval(()=>{tick();let d=dateKey(new Date());if(d!==lastDay){lastDay=d;if(p
 function detail(k){
 session++;let m=state.mail[k];if(!m?.open)return go(0)
 active=k;let a=current=by[m.id],left=limit(a.r)-m.used,e=state.entries.find(e=>e.key===k)
-show(`<button class="back" onclick="go(page)">← Back</button><div class="detail"><div class="pic deal" style="${bg(a)}">${image(a)}</div><section><small class="red">${titles[a.r]} · ${cats[a.c]}</small><h1>${a.t}</h1><small>${meta(a)}</small><p>${a.d}</p>${e?scrap(e,false):`<div class="stack">${btn('I did it!','record()')}<label>Plan a date<input type="date" value="${esc(state.plans[a.id]||'')}" onchange="plan(this.value)"></label><button class="link" id="cal" onclick="calendarFile()" ${state.plans[a.id]?'':'hidden'}>Download calendar event</button></div>${box().some(b=>b.key===k)?`<div class="tip"><button class="chip" onclick="swap(false)" ${left?'':'disabled'}>${icon(5)} Swap · ${left} left</button><br><button class="link" onclick="swap(true)">Unsuitable or inaccessible? Replace for free</button></div>`:''}`}</section></div>`)}
+show(`<div class="shuffleHead"><button class="back" onclick="go(page)">← Back</button>${!e&&box().some(b=>b.key===k)?shuffleBar(k):''}</div><div class="detail"><div class="pic" style="${bg(a)}">${image(a)}</div><section><small class="red">${titles[a.r]} · ${cats[a.c]}</small><h1>${a.t}</h1><small>${meta(a)}</small><p>${a.d}</p>${e?scrap(e,false):`<div class="stack">${btn('I did it!','record()')}<label>Plan a date<input type="date" value="${esc(state.plans[a.id]||'')}" onchange="plan(this.value)"></label><button class="link" id="cal" onclick="calendarFile()" ${state.plans[a.id]?'':'hidden'}>Download calendar event</button></div>${box().some(b=>b.key===k)?`<div class="tip"><button class="link" onclick="swap(true)">Unsuitable or inaccessible? Replace for free</button></div>`:''}`}</section></div>`)}
 function plan(v){if(v)state.plans[current.id]=v;else delete state.plans[current.id];$('#cal').hidden=!v;save();notify(v?'Date saved':'Date cleared')}
-function swap(free){
-let m=state.mail[active],r=current.r
-if(!m.open||m.done||!box().some(b=>b.key===active)||(!free&&m.used>=limit(r)))return
-let a=pick(r,m.seen)
-if(!a&&free)a=pick(r,[m.id])
+function replaceFace(k){
+save()
+if(active===k){detail(k);return}
+let target=main.querySelector('[data-deck="'+k+'"]'),b=box().find(b=>b.key===k)
+if(!target||!b)return go(0)
+let wide=target.classList.contains('wide')
+target.outerHTML=card(b,wide)
+let next=main.querySelector('[data-deck="'+k+'"]')
+if(!state.motion)next.querySelector('.card').animate([{opacity:.4,transform:'translateX(12px) rotate(1deg)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'})
+}
+function swap(free,k=active){
+let m=state.mail[k],r=by[m.id].r
+if(!m.open||m.done||!box().some(b=>b.key===k)||(!free&&m.used>=limit(r)))return
+let a=pick(r,m.seen)||pick(r,[m.id])
 if(!a)return notify('No alternatives match. Adjust preferences in You.')
-if(!confirm(free?'Replace this unsuitable adventure without using a swap?':'Use one swap? This replaces the adventure and its planned date.'))return
-delete state.plans[m.id];if(!free)m.used++;m.id=a.id;m.open=false;if(!m.seen.includes(a.id))m.seen.push(a.id);save();go(0);document.querySelectorAll('.home .card')[r].scrollIntoView({block:'center'})}
+if(free&&!confirm('Replace this unsuitable adventure without using a shuffle?'))return
+m.previous={id:m.id,used:m.used,date:state.plans[m.id]||''}
+delete state.plans[m.id]
+if(!free)m.used++
+m.id=a.id
+if(!m.seen.includes(a.id))m.seen.push(a.id)
+replaceFace(k)
+}
+function undoShuffle(k){
+let m=state.mail[k],prev=m?.previous
+if(!prev||m.done||!box().some(b=>b.key===k))return
+delete state.plans[m.id]
+m.id=prev.id;m.used=prev.used
+if(prev.date)state.plans[m.id]=prev.date
+delete m.previous
+replaceFace(k)
+}
 function checks(items,group,selected=[]){return items.map((item,i)=>`<label class="check"><input type="checkbox" name="${group}" value="${i}" ${selected.includes(i)?'checked':''}>${item}</label>`).join('')}
 function select(label,k,options){return `<label>${label}<select name="${k}">${options.map(o=>'<option '+(state[k]===o?'selected':'')+'>'+o+'</option>').join('')}</select></label>`}
 function profile(){
@@ -1017,7 +1093,7 @@ event.preventDefault();let f=new FormData(event.target),e={id:current.id,key:act
 for(let k of ['date','place','who','note','country'])e[k]=f.get(k).trim()
 if(e.country&&!e.flags.includes(3))e.flags.push(3)
 if(editAt<0)state.entries.unshift(e);else state.entries[editAt]=e
-if(state.mail[active])state.mail[active].done=true
+if(state.mail[active]){state.mail[active].done=true;delete state.mail[active].previous}
 delete state.plans[current.id];year=+e.date.slice(0,4);save();go(2)
 if(editAt<0){$('.stamp')?.classList.add('fresh');confetti()}}
 function scrap(e,full=true){
