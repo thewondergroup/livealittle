@@ -1,0 +1,758 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf6ea"><title>Live a Little.</title>
+<style>*{box-sizing:border-box}body{--ink:#202a24;--red:#dc462c;--paper:#faf6ea;--line:#c9cabb;background:#e6e5da;color:var(--ink);font:15px/1.45 Arial,sans-serif;margin:0}button,input,textarea,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;padding:0;transition:.2s}button:active{transform:scale(.96)}button:hover{opacity:.86}#app{background:var(--paper);max-width:980px;min-height:100vh;margin:auto;padding:0 4% 110px;position:relative;overflow:clip}header,.flex,.bar,nav,.btn,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:94px}.logo{font:900 34px/.78 Georgia;letter-spacing:-2.7px;color:var(--red);transform:rotate(-5deg);text-align:left}.logo i{display:block;padding-left:13px}#burger{width:44px;height:44px;display:grid;place-content:center;gap:7px}b{height:2.5px;border-radius:4px;width:29px;background:var(--ink);transition:.35s;transform:rotate(-1deg)}b+b{transform:rotate(1deg)}[aria-expanded=true] b{transform:translateY(4.75px) rotate(45deg)}[aria-expanded=true] b+b{transform:translateY(-4.75px) rotate(-45deg)}
+aside{position:absolute;inset:94px 0 0;background:var(--paper);padding:10px 5%;z-index:5;animation:enter .3s}aside button{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid var(--line);font:bold 30px Arial;letter-spacing:-1.5px;padding:20px 0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);background:var(--paper);border-top:1.5px solid;width:min(980px,100%);justify-content:space-around;z-index:4;padding:12px 0 calc(16px + env(safe-area-inset-bottom))}nav button{font:bold 11px Arial;color:#727566;display:grid;justify-items:center;gap:5px}nav button.active,.red{color:var(--red)}.icon{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,9vw,44px);line-height:1;letter-spacing:-2.1px}h2{font-size:25px;line-height:1.1;letter-spacing:-1.2px}h3{font-size:21px;line-height:1.05;letter-spacing:-.8px}p{margin:12px 0 19px}small,.k,.pill{font:bold 10px Arial;letter-spacing:1.2px;text-transform:uppercase}.k{display:flex;align-items:center;gap:12px;margin:6px 0 18px}.k:after{content:'';height:1px;background:var(--line);flex:1}.pill,.chip{border:1.4px solid;border-radius:30px;padding:8px 11px}.chip{font:bold 13px Arial;padding:12px;margin:0 5px 8px 0}.on,.yellow{background:#f6d65c}.card,.pic,.banner{border:1.6px solid var(--ink);border-radius:18px;padding:19px;overflow:hidden}.card,.banner{box-shadow:0 4px var(--ink);text-align:left}.art{display:block;width:100%;height:auto}.hero .art{margin-bottom:-6px}.hero p{max-width:330px}.btn,.square{background:var(--ink);color:var(--paper);height:52px;padding:0 17px;border-radius:10px;font-weight:bold;flex:1}.square{flex:none;width:52px;background:transparent;color:inherit;border:1.5px solid;padding:0}.square:hover .icon{transform:rotate(180deg)}.icon{transition:.3s}.bar{margin:30px 0 16px}.link{font:bold 13px Arial;text-decoration:underline;text-underline-offset:4px}.grid,.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mini{padding:14px;display:flex;flex-direction:column;border-radius:15px}.mini:hover{transform:translateY(-4px) rotate(-2deg)}.mini small{font-size:9px}.mini .art{width:116%;margin:6px -8%}.mini h3{margin-top:auto;font-size:clamp(18px,5vw,24px)}.mini .flex{width:100%;margin-top:11px;font:bold 12px Arial}.quote{font:italic 23px/1.25 Georgia;text-align:center;transform:rotate(-3deg);margin:38px auto 15px}.row{width:100%;text-align:left;border-bottom:1px solid var(--line);padding:16px 0;gap:15px}.row>div:nth-child(2){flex:1}.row h3{margin:5px 0}.row .icon{flex-shrink:0}.thumb{width:25%;max-width:124px;border-radius:10px;border:1.4px solid;overflow:hidden;padding:7px 0}.back{margin:0 0 18px;font-weight:bold}.pic{padding:8px;margin-bottom:20px}.detail h1{margin:15px 0}.detail p{font-size:18px}.tip{font:italic 21px/1.35 Georgia;border-block:1px dashed #9ca08e;padding:18px 0;margin:20px 0}.tip small{display:block;margin-bottom:8px}.banner{margin:24px 0}.banner p{margin-bottom:0}.filters{gap:8px;margin:12px 0}.filters select,input,textarea{width:100%;min-width:0;background:#fffdf6;padding:12px;border:1.3px solid;border-radius:10px;font-size:16px}textarea{min-height:145px;font:18px Georgia;resize:vertical}.filters select{font-size:14px}.filters input{grid-column:span 2}.center{text-align:center}.stamp{width:90px;height:90px;border:2px dashed;outline:1px solid;outline-offset:3px;border-radius:50%;color:var(--red);display:grid;place-content:center;transform:rotate(-10deg);padding:8px;flex-shrink:0;margin:6px}.stamp small{font-size:8px}.memory{white-space:pre-wrap;overflow-wrap:anywhere;font:italic 18px/1.4 Georgia}.stack{display:grid;gap:14px;margin:20px 0}.narrow{max-width:610px;margin:auto}#toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 18px;border-radius:30px;z-index:10;text-align:center;pointer-events:none}#toast:empty{display:none}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}@keyframes deal{from{transform:translateX(110%) rotate(16deg)}80%{transform:rotate(-2deg)}}@keyframes stamp{from{opacity:0;transform:scale(3) rotate(15deg)}75%{transform:scale(.9) rotate(-12deg)}}main{animation:enter .35s}.deal{animation:deal .45s}.fresh{animation:stamp .6s both}.reduced *{animation:none!important;transition:none!important}
+@media(min-width:760px){#app{padding-inline:40px}.home,.detail{display:grid;grid-template-columns:1fr 1fr;gap:32px}.home .bar{margin-top:0}.home .quote{margin-top:52px}.detail .pic{align-self:start}.filters{grid-template-columns:repeat(4,1fr)}.filters input{grid-column:span 4}.catalog{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.hero{padding:23px}.home{margin-top:14px}header{height:112px}aside{top:112px}.logo{font-size:39px}}
+@media(max-width:759px){#app{max-width:500px;padding-inline:5%}nav{max-width:500px}}
+</style>
+<body><div id="app">
+<header><button class="logo" onclick="go(0)">Live a<i>Little.</i></button><button id="burger" aria-label="Menu" aria-expanded="false" onclick="toggle()"><b></b><b></b></button></header>
+<aside hidden></aside><main></main><nav></nav></div><div role="status" id="toast"></div>
+<script>window.weekly = [
+  [
+    "Call your oldest friend.|Put the kettle on and ring them. Ask which moment from your friendship they would most like to live again.|15|0",
+    "Write a letter to someone who changed your life.|Tell them the small detail you still remember. Sign it by hand and deliver it.|25|1",
+    "Swap childhood breakfasts.|Each describe a school morning. Make one of those breakfasts together, right down to the drink.|30|1",
+    "Meet halfway.|Find the halfway point between you and a nearby friend. Meet there for a walk.|45|0",
+    "Make a two-person radio show.|Take turns introducing three songs each, complete with dedications and wildly exaggerated weather reports.|35|0",
+    "Phone the family historian.|Ask how two relatives met. Write down their account before you forget the good bits.|20|0",
+    "Go on a pocket-money date.|Set a fiver each. Take turns spending it on something you can enjoy together.|45|1",
+    "Ask for the recipe.|Ring the person who makes your favourite dish. Get them to explain what a generous pinch really means.|15|0",
+    "Revive a running joke.|Send an old friend a completely straight-faced update on a long-forgotten joke.|5|0",
+    "Bring back the lunch break.|Invite a colleague out with packed lunches. Leave work talk at the door.|30|0",
+    "Borrow a pair of eyes.|Walk the same street with a friend. Each point out five things the other missed.|20|0",
+    "Tell the other half of the story.|Write down separate accounts of a shared adventure. Read both aloud before comparing memories.|25|0",
+    "Run a biscuit tribunal.|Invite someone to blind-taste three biscuits with you. Agree a verdict on each one’s dunking potential.|20|1",
+    "Get a postcard travelling.|Send a postcard with a question on the back. Ask your recipient to reply on a card of their own.|15|1",
+    "Trade skills over tea.|Spend ten minutes each teaching one small trick, from folding napkins to whistling through your fingers.|25|0",
+    "Make the group chat real.|Send a specific time and bench number for a catch-up. Go with whoever can make it.|35|0",
+    "Swap books for a week.|Hand over a book you love with a note tucked inside your favourite chapter. Take one in exchange.|15|0",
+    "Find a photo’s missing story.|Send a family photograph to someone in it. Ask what happened just after the shutter clicked.|10|0",
+    "Play first impressions.|Ask a friend what they thought when you met. Give your version in return.|10|0",
+    "Walk someone home.|Offer to take the long route back with a friend after you meet. Ask what they’re looking forward to.|25|0",
+    "Send a voice postcard.|Record a minute of the sounds around you, then narrate the view for someone far away.|5|0",
+    "Bring a tradition back.|Ask your household which forgotten ritual deserves another go. Try a miniature version tonight.|30|0",
+    "Go halves on a mystery.|Choose a pastry neither of you recognises. Split it and guess the ingredients.|15|1",
+    "Host a tiny reunion.|Bring two former classmates or colleagues into a video call. Everyone brings one old souvenir.|30|0",
+    "Draw each other a map.|Sketch your childhood neighbourhoods from memory. Give each other a guided tour.|25|0",
+    "Play the album you met to.|Find a record from the year you met a friend. Listen together and compare your lives back then.|45|0",
+    "Give someone the good chair.|Make two drinks, settle in and let your guest pick the first topic of conversation.|25|0",
+    "Recruit a regular.|Ask someone you see often if they fancy a standing weekly stroll. Take the first one today.|20|0",
+    "Share the view at six.|Arrange to exchange a picture of the sky at exactly six with someone in another town.|5|0",
+    "Make a dinner-table time capsule.|Each write one prediction for next year. Seal the lot in a dated envelope.|15|0",
+    "Interview someone about their first job.|Ask about the pay, the uniform and the first thing they bought with their wages.|15|0",
+    "Send a tiny invitation.|Draw a ticket for tea at yours. Write in a time, a dress code and the name of your guest.|10|0",
+    "Recreate a photograph.|Find an old picture of the two of you. Match the poses, expressions and questionable styling.|30|0",
+    "Swap daily soundtracks.|Ask a friend for a song for your journey home. Send one for theirs in return.|10|0",
+    "Call across generations.|Ask someone a generation away from you what people got up to at sixteen. Compare notes.|20|0",
+    "Throw a kitchen disco.|Choose one song each and dance until the kettle boils. Tea towels make excellent props.|10|0",
+    "Write a joint bucket list.|List five things you could do together within ten miles. Put the cheapest in the diary.|20|0",
+    "Share a silent hour.|Invite a friend to read alongside you. Compare the best sentences over tea afterwards.|60|0",
+    "Play a game by post.|Draw a noughts and crosses grid, take your turn and post it with a stamped return envelope.|15|1",
+    "Make a pavement reservation.|Invite a neighbour for a doorstep cuppa. Bring two chairs and a spare mug.|25|0",
+    "Follow a friend’s footsteps.|Ask for a favourite short walk nearby. Try it and report back on the best bit.|35|0",
+    "Have a backwards dinner.|Start a shared meal with pudding. Give the person opposite the job of choosing the next course.|45|1",
+    "Set up a two-person quiz.|Write five questions about your own life. Swap answer sheets and tell the stories behind the misses.|20|0",
+    "Tour the mantelpiece.|Ask a host which object in their room has travelled furthest. Find out how it arrived.|10|0",
+    "Bring back the mixtape sleeve.|Design a cover for a playlist you made for someone. Send both together.|30|0",
+    "Start a birthday archive.|Ask three friends how they spent their favourite birthday. Add yours and share the collection privately.|20|0",
+    "Do an errand in company.|Offer to join a friend on their most ordinary errand. Linger for a chat on the way back.|30|0",
+    "Pass the camera.|Take turns photographing a shared afternoon from odd angles. Choose one picture each to keep.|40|0"
+  ],
+  [
+    "Write a terrible poem.|Give the nearest object twelve lines of dreadful verse. Recite them with considerable gravitas.|20|0",
+    "Paint a portrait of someone you love.|Use just two colours and give them a wildly improbable background.|40|1",
+    "Make a matchbox museum.|Fill a small box with three tiny treasures. Write a curator’s label for each.|25|0",
+    "Direct a silent film.|Tell a story about a missing spoon in five shots. Keep it under a minute.|30|0",
+    "Design a flag for your street.|Pick two local colours and a symbol only the neighbours will understand.|15|0",
+    "Write a six-word ghost story.|Try three endings. Whisper the best version into a voice note.|10|0",
+    "Draw with your other hand.|Give yourself five minutes to draw the kitchen. Sign the result with a flourish.|5|0",
+    "Build a cardboard skyline.|Cut towers from an empty cereal packet and stand them against a bright window.|30|0",
+    "Compose a kettle concerto.|Record teaspoons, taps and cupboard doors. Arrange a minute of domestic percussion.|20|0",
+    "Give a vegetable a starring role.|Light an onion like a film star. Shoot a dramatic black-and-white publicity portrait.|15|0",
+    "Invent a perfume advert.|Choose an everyday smell. Write three lofty lines and photograph its source.|15|0",
+    "Make a paper theatre.|Cut a stage into a spare box. Put on a thumb-sized tragedy with paper actors.|45|0",
+    "Write from the lost property office.|Give a forgotten umbrella a past, a grievance and a new beginning in 100 words.|20|0",
+    "Dress a chair for dinner.|Use scarves and hats to turn a chair into an aristocrat. Give your guest a title.|10|0",
+    "Become a pavement poet.|Collect words from shop signs on a walk. Arrange them into a love poem.|25|0",
+    "Sketch without looking down.|Study your own face in a mirror and keep your eyes off the paper until you finish.|10|0",
+    "Print with leftovers.|Dip a cut vegetable end in paint. Repeat the pattern across a sheet of wrapping paper.|25|1",
+    "Write the first page.|Give an imaginary novel an outrageous opening sentence. Keep going until the page is full.|20|0",
+    "Make a stop-motion escape.|Move a sock a little between each photo until it escapes the laundry basket. Flick through the frames.|30|0",
+    "Build a paper menagerie.|Fold three animals from scrap paper. Arrange them in order of ferocity.|25|0",
+    "Turn a stain into a landscape.|Drop cold tea on paper. Draw the coastlines of an imaginary island around it.|15|0",
+    "Create a family coat of arms.|Choose a household object, a creature and a motto. Combine them on a shield.|25|0",
+    "Produce a one-page newspaper.|Report three small events from today as front-page news. Include a correction.|25|0",
+    "Make a pocket zine.|Fold one sheet into a tiny booklet. Fill it with an illustrated guide to your favourite snack.|35|0",
+    "Find a face in everything.|Photograph five accidental faces in buildings or appliances. Give each a first name.|20|0",
+    "Cut a silhouette.|Trace a friend’s shadow on paper and cut out a profile fit for a Victorian parlour.|20|0",
+    "Write a recipe for a feeling.|List the ingredients for homesickness, joy or impatience. Include cooking times.|15|0",
+    "Create a colour alphabet.|Invent names for ten colours in your room. Paint or photograph a swatch of each.|20|0",
+    "Illustrate a dream.|Draw the oddest detail you remember before it slips away. Add a caption.|10|0",
+    "Set the scene in miniature.|Recreate your favourite room using objects from the kitchen drawer.|25|0",
+    "Make a tower of balance.|Build a free-standing sculpture from seven soft household objects. Photograph it before gravity wins.|15|0",
+    "Design your own banknote.|Choose a local hero and an absurd denomination. Draw both sides of the note.|25|0",
+    "Write to the moon.|Address a formal letter of complaint to the moon. Give it a chance to reply.|15|0",
+    "Create an invisible film score.|Hum an original tune for the view from your window. Record a suspenseful second take.|10|0",
+    "Shoot a one-colour photo essay.|Choose a colour before leaving home. Come back with nine photographs and arrange them in a square.|35|0",
+    "Make a drawing by subtraction.|Cover a sheet in soft pencil. Use a rubber to reveal a moonlit scene.|25|1",
+    "Redesign a book jacket.|Hide the original cover. Draw the single image you most remember from the story.|30|0",
+    "Build a shadow puppet.|Cut a creature from card and animate it against a wall with a torch.|20|0",
+    "Create an abstract self-portrait.|Arrange five belongings that explain who you are. Photograph them from directly above.|15|0",
+    "Write a scene with no nouns.|Give two characters a disagreement using only verbs, pronouns and other little words.|20|0",
+    "Keep a sound diary.|Write down every noise you hear for five minutes. Turn the list into a rhythm.|10|0",
+    "Make a tiny mosaic.|Tear coloured scraps into squares and piece together a bird on an old postcard.|35|0",
+    "Invent a new constellation.|Scatter rice on a dark plate. Draw lines between the grains on a photograph and name the shape.|10|0",
+    "Art-direct a sandwich.|Make lunch look like a luxury fashion campaign. Give it a slogan.|20|1",
+    "Draw a continuous city.|Sketch the nearest row of buildings without lifting your pen once.|15|0",
+    "Write an ode to a sock.|Give an unpaired sock a heroic farewell speech. Perform it beside the laundry basket.|10|0",
+    "Make a comic in four frames.|Retell the last time you were late. Give the final frame an alternative ending.|20|0",
+    "Stage a still life.|Arrange three fruits and one deeply inappropriate household object. Paint or photograph the result.|25|1"
+  ],
+  [
+    "Watch the sunrise and sunset on the same day.|Pick two viewpoints. Record the sky colours at each in three words.|40|0",
+    "Learn to identify five wild birds by their song.|Use a local bird guide’s recordings, then take your ears outside for a test.|45|0",
+    "Meet a tree.|Choose a tree to visit each season. Photograph its crown and sketch its bark.|20|0",
+    "Walk the waterline.|Follow a public path beside water. Count the different ways the surface moves.|30|0",
+    "Go cloud collecting.|Spend ten minutes looking up. Draw the three strangest shapes before they drift away.|10|0",
+    "Make a window weather station.|Put a jar outside on level ground. Measure the next rainfall with a ruler.|10|0",
+    "Hunt for tiny forests.|Find moss on an old wall. Photograph it at eye level with the smallest stems.|15|0",
+    "Follow the first bee.|Watch a visiting bee from a distance. Note which flowers earn a second visit.|15|0",
+    "Count the colours of green.|Find seven different greens along one path. Give each a descriptive name.|20|0",
+    "Catch a moonrise.|Check the local moonrise time and find an open view in that direction. Bring a warm drink.|25|0",
+    "Walk through a puddle.|Pull on waterproof boots and visit your favourite path after rain. Find a perfect reflection.|20|0",
+    "Take a dawn sound census.|Open a window early. Count the individual voices in the dawn chorus.|15|0",
+    "Grow a windowsill jungle.|Sow cress on damp kitchen roll and sketch the first shoots.|10|1",
+    "Make a leaf print.|Place a fallen leaf under paper and rub sideways with a crayon to reveal its veins.|15|0",
+    "Count the rings.|Find a sawn stump and estimate the tree’s age. Look for its lean years.|15|0",
+    "Find a city meadow.|Inspect the uncut edges of a local green. Count how many flowers fit in a handspan.|20|0",
+    "Study a snail trail.|After rain, follow a silver track with your eyes. Guess where its owner spent the night.|10|0",
+    "Pick a star.|Use a sky chart to name one bright star. Find it again an hour later.|15|0",
+    "Watch a bird build.|From well away, watch for a bird carrying twigs. List its choice of building materials.|25|0",
+    "Collect shadows.|Photograph one plant’s shadow morning, noon and late afternoon. Line the pictures up.|10|0",
+    "Find a wild neighbour.|Look for animal tracks in soft mud from a path. Sketch a print and identify it at home.|25|0",
+    "Make a bark gallery.|Photograph six trunks close up. Sort the textures from silk to crocodile skin.|30|0",
+    "Listen to a river.|Stop at three points beside a stream. Describe the change in its voice.|30|0",
+    "Go on a seed safari.|Look for wings, hooks and parachutes on plants. Work out how each seed travels.|20|0",
+    "Study the wind.|Stand in a park and find five clues to the wind’s direction without checking a forecast.|15|0",
+    "Spot a botanical escapee.|Look for garden plants growing between paving slabs. Identify one from a photograph.|20|0",
+    "Lie beneath a canopy.|Spread a blanket beneath a tree and watch the gaps between moving branches.|15|0",
+    "Go looking for the oldest tree.|Compare trunk widths in your nearest park. Pick a likely elder and read its history.|35|0",
+    "Make a garden sundial.|Stand a pencil upright in clay outside. Mark the shadow each hour for an afternoon.|15|0",
+    "Track the changing season.|Find one sign of the outgoing season and one sign of the next. Photograph both.|20|0",
+    "Count butterflies.|Choose a sunny patch and count visitors for fifteen minutes. Note their favourite landing spots.|15|0",
+    "Find a feathered commuter.|Watch birds from a bench at dusk. See which way most of them are heading.|20|0",
+    "Visit a pond.|Sit beside a pond and watch for ripples. Count how many different creatures break the surface.|25|0",
+    "Search for spider architecture.|Find three webs in daylight. Compare their geometry without disturbing the silk.|15|0",
+    "Inspect a pine cone.|Find a fallen cone. Count its spirals in both directions and compare the totals.|10|0",
+    "Chase a rainbow indoors.|Place a glass of water in sunlight. Move white paper behind it until colours appear.|15|0",
+    "Watch the rain arrive.|Find a sheltered window. Observe which surfaces darken first as the drops begin.|10|0",
+    "Get to know the weeds.|Identify three plants growing uninvited near home. Find out how they got their names.|25|0",
+    "Make a nature mandala.|Arrange fallen leaves on your own doorstep in widening circles. Let the wind undo it.|15|0",
+    "Measure a minute of stillness.|Sit quietly outside for ten minutes. Mark the first creature to resume its business.|10|0",
+    "Go rock spotting.|Find three different stones on a public path. Compare their markings with a geology guide.|25|0",
+    "Check the compass of a tree.|Compare the four sides of a trunk. See which has the most lichen and light.|15|0",
+    "Listen for owls.|At dusk, sit by an open window with a blanket. Compare any calls with a bird guide.|20|0",
+    "Photograph the blue hour.|Take the same photograph every five minutes after sunset until the sky turns inky.|25|0",
+    "Look beneath a leaf.|Turn over a garden leaf gently. Draw the miniature world on the underside.|10|0",
+    "Find the local high point.|Head for a nearby public viewpoint. Trace the horizon in one pencil line.|40|0",
+    "Watch a flower open.|Photograph a flower bud at breakfast and supper for three days. Compare the sequence.|15|0",
+    "Read the landscape backwards.|Find a hill, hollow or bend in a river. Sketch what you think shaped it, then check.|35|0"
+  ],
+  [
+    "Go to the opera in your finest clothes.|Find a short live performance or streamed one-act opera. Dress up and serve an interval drink.|90|1",
+    "Visit a single painting.|Spend twenty minutes with one painting in a free gallery. Read its label last.|25|0",
+    "Try a poem for breakfast.|Read a poem aloud before the first bite. Choose a line to carry all day.|10|0",
+    "Meet a local sculptor.|Find a public sculpture and look up its maker. Seek the artist’s signature.|25|0",
+    "Choose a film by its country.|Pick a short film from somewhere unfamiliar. Watch it in the original language with subtitles.|30|0",
+    "Give a record both sides.|Play an album from beginning to end with the sleeve or credits open. Find the drummer.|45|0",
+    "Take an architecture lunch.|Eat outside a handsome building. Identify three features that give away its age.|30|0",
+    "Read an opening night review.|Find an early review of a play you love. Decide where the critic went wrong.|20|0",
+    "Adopt a composer.|Pick a composer born in your birthday month. Listen to a short work on a walk.|25|0",
+    "Visit the poetry shelf.|Open three slim collections at random in the library. Borrow the one with the strongest image.|25|0",
+    "Find a local legend.|Read a folktale from your county. Visit a nearby setting or find it on a map.|30|0",
+    "Go to a lunchtime recital.|Look for a short public performance in a church or music college. Sit near the front.|60|1",
+    "Try a new dance tradition.|Watch a beginner lesson in a regional dance. Practise its simplest step in your kitchen.|25|0",
+    "Meet a silent screen star.|Watch a silent comedy short. Note how the actor gets a laugh without a word.|20|0",
+    "Read a story in translation.|Find a translated short story. Look up the translator’s other work afterwards.|30|0",
+    "Hunt for stained glass.|Visit a public building with coloured windows. Find the smallest figure hiding in the design.|30|0",
+    "Join the back row.|Attend an open poetry reading as a listener. Write down the names of two poets to revisit.|60|1",
+    "Give a dance a second look.|Watch one short ballet twice. Follow a different dancer the second time.|20|0",
+    "Explore a museum drawer.|Choose an online museum collection and search for the most ordinary object in your pocket.|15|0",
+    "Listen to a radio play.|Dim the lights and let a short audio drama supply the scenery.|30|0",
+    "Order the regional speciality.|Ask a local baker about a traditional bake. Try one while learning its story.|15|1",
+    "Compare two conductors.|Listen to the same overture twice under different conductors. Time the endings.|25|0",
+    "Meet a printmaker.|Find a woodcut online. Zoom in until you can imagine the path of the blade.|15|0",
+    "Read the acknowledgements.|Start at the back of a favourite novel. Find one contributor whose work you can explore.|15|0",
+    "Tour a record shop.|Ask for a recommendation from a decade before your birth. Listen to a sample.|25|0",
+    "Attend an exhibition opening.|Find a free public opening. Ask an artist which piece took longest.|60|0",
+    "Try a page of Shakespeare.|Read one scene playing every part. Give each character a different chair.|20|0",
+    "Explore a textile tradition.|Look up a weaving pattern from another country. Trace its repeat with a pencil.|20|0",
+    "Take in a matinee.|Find a weekday screening at an independent cinema. Stay for every credit.|120|2",
+    "Curate a tiny gallery.|Choose three public collection artworks that belong together. Send a friend your exhibition title and links.|25|0",
+    "Choose a book by its endpapers.|Browse illustrated books in the library. Borrow the one with the most beautiful inside cover.|20|0",
+    "Find a song from your birth year.|Pick a recording outside your usual tastes. Discover where it was made.|15|0",
+    "Hear a new instrument.|Choose an instrument you cannot recognise by sound. Listen to a solo, then find it in an ensemble.|20|0",
+    "Read yesterday’s theatre listings.|Browse an archived newspaper from fifty years ago. Choose the show you would have booked.|20|0",
+    "Visit a makers’ market.|Ask a stallholder how they finish a piece. Notice the detail on three more stalls.|45|0",
+    "Find your town on film.|Search a public film archive for your area. Match an old camera angle to today’s streets.|35|0",
+    "Learn the rules of heraldry.|Find a civic crest. Decode one animal, one colour and the motto.|20|0",
+    "Enjoy an overture outdoors.|Take a seat in a park and listen to a short overture. Let passers-by supply the plot.|15|0",
+    "Read a living playwright.|Borrow a recent play. Read the opening scene with a friend over the phone.|25|0",
+    "Look at the ceiling.|Visit a station, library or hall. Study the ornament above the crowd from a seat.|15|0",
+    "Find a work by a neighbour.|Ask a librarian for a book written nearby. Read its opening pages before leaving.|20|0",
+    "Visit a bookbinder’s world.|Inspect three books for stitching, gilding and marbled paper. Learn the name of each binding.|25|0",
+    "Watch a craft being made.|Choose a short documentary about glassblowing or pottery. Note the moment the shape appears.|20|0",
+    "Make a critic’s notebook.|Review the last exhibition you saw in exactly fifty words. Award one imaginary prize.|15|0",
+    "Catch a rehearsal.|Find an advertised open rehearsal. Notice which passage gets the most attention.|60|1",
+    "Read a local epitaph.|Visit a historic churchyard respectfully. Find an unusual occupation and learn what it involved.|25|0",
+    "Listen to a field recording.|Explore a sound archive for a street or ceremony recorded decades ago. Pick out a vanished sound.|15|0",
+    "Find the art in your pocket.|Choose a coin or stamp and look up its designer. Sketch its smallest detail.|15|0"
+  ],
+  [
+    "Take yourself for coffee.|Find a new café. Sit by the window without your phone and invent a life for a passer-by.|30|1",
+    "Visit the oldest pub in your county.|Check its claim, step inside and ask which part of the building survives from its earliest days.|90|1",
+    "Tour the alphabet.|Find nearby street names beginning with A, B and C. Link them on foot.|35|0",
+    "Catch a different bus.|Ride three stops on an unfamiliar route. Walk back along a public path.|35|1",
+    "Cross every bridge.|Pick a short stretch of town river and zigzag between banks on footbridges.|40|0",
+    "Find a ghost sign.|Look above shopfronts for faded advertisements. Research the vanished business.|25|0",
+    "Follow the clock towers.|Walk towards a visible clock. Compare the time with your own.|20|0",
+    "Be a tourist at home.|Visit the first free attraction recommended in your town’s visitor guide.|45|0",
+    "Visit the final shelf.|Walk to the furthest corner of the library. Browse the last five titles.|15|0",
+    "Find a hidden courtyard.|Look for a signed public courtyard. Stay long enough to hear its sounds.|20|0",
+    "Walk the parish boundary.|Trace a section on a map. Find a surviving marker along a public road.|40|0",
+    "Follow a scent.|Choose the best smell at a market and trace it back to its stall.|15|0",
+    "Find your nearest plaque.|Read the inscription and discover what happened there next.|20|0",
+    "Tour the postboxes.|Find two different royal initials on local postboxes. Date the older one.|30|0",
+    "Seek out a bandstand.|Find a park bandstand and imagine the opening act for Sunday afternoon.|25|0",
+    "Visit the end of the line.|Ride a short local route to its terminus and buy a snack nearby.|60|1",
+    "Take the scenic detour.|Add three unfamiliar public streets to your usual journey home.|20|0",
+    "Find your town’s twin.|Locate a twinning sign or council listing. Tour the other town on a digital map.|15|0",
+    "Scout a picnic spot.|Test three public benches for shade, view and sandwich potential.|30|0",
+    "Walk a former railway.|Find a disused line converted to a public trail. Look for its platform edges.|45|0",
+    "Explore a new market.|Arrive just after opening. Ask which stall has traded longest.|35|0",
+    "Follow an old map.|Choose one vanished landmark on a historic map. See what stands there now.|30|0",
+    "Go door hunting.|Find a public street with five different door colours. Pick your favourite combination.|20|0",
+    "Make a miniature food tour.|Try a small bite from two nearby independent shops. Name the winning pairing.|30|1",
+    "Visit a public garden.|Choose one you have passed but never entered. Find its quietest seat.|25|0",
+    "Walk a mile north.|Set a compass bearing and follow public paths roughly north for a mile.|40|0",
+    "Find a beautiful staircase.|Explore a public building for unusual banisters or tiles. Sketch a detail.|20|0",
+    "Tour your town’s fountains.|Locate the nearest decorative fountain. Find out who paid for it.|25|0",
+    "Find a tiny street.|Look for the shortest named road nearby. Count your steps from end to end.|25|0",
+    "Visit a community noticeboard.|Find the most unexpected local club and note its next open meeting.|15|0",
+    "Discover a different breakfast.|Try the house breakfast at an unfamiliar local café.|30|1",
+    "Hunt for sundials.|Find a public sundial. Work out how closely it matches your watch.|30|0",
+    "Read a street backwards.|Start at the far end of your high street and spot three overlooked details.|20|0",
+    "Explore a station neighbourhood.|Circle an unfamiliar station on foot. Find somewhere worth returning for.|30|0",
+    "Find a public piano.|Locate one on a community map. Stop for a tune if anyone is playing.|30|0",
+    "Discover the nearest mural.|Walk its full length. Find the artist’s mark and another of their works online.|25|0",
+    "Search for a well.|Find a former village well or pump. Read about the old water supply.|35|0",
+    "Trace a childhood street.|Explore an old address on street view. Find one detail that survives.|15|0",
+    "Go looking for gargoyles.|Inspect a historic building from the pavement. Give its strangest creature a name.|20|0",
+    "Walk to a name.|Choose the most intriguing place name within walking distance. Discover its origin en route.|40|0",
+    "Visit a new library branch.|Check the local history section for an unfamiliar place to visit.|30|0",
+    "Follow the blue line.|Find a brook on a map and track its course from nearby streets.|35|0",
+    "Explore a covered arcade.|Look for original shop signs, tiles and old-fashioned lettering.|25|0",
+    "Find a milestone.|Use a heritage map to locate an accessible old distance marker. Check its arithmetic.|35|0",
+    "Visit a neighbourhood cinema.|Inspect the programme outside an unfamiliar cinema. Pick a future date.|15|0",
+    "Discover a bakery speciality.|Ask which loaf sells out first. Take a small one home.|20|1",
+    "Draw a circle around home.|Mark a ten-minute walking radius. Visit a point on the edge you rarely see.|25|0",
+    "Chase the last sunlight.|Find the final public square still catching evening sun. Sit for five minutes.|20|0"
+  ],
+  [
+    "Go dancing by yourself.|Pick a beginner-friendly social dance and stay for three songs.|45|1",
+    "Ask the first question.|Attend a public talk. Put your hand up when questions open.|60|0",
+    "Sing a solo.|Book a karaoke turn and choose the song you always sing while cooking.|30|1",
+    "Show someone a rough draft.|Share something unfinished. Ask which bit they remember afterwards.|15|0",
+    "Wear the outrageous thing.|Take your most dramatic accessory out on an ordinary errand.|20|0",
+    "Make the first move.|Invite a friendly acquaintance for tea with a date and a place.|5|0",
+    "Sit at the communal table.|Join a shared café table. Introduce yourself if someone seems open to chatting.|25|1",
+    "Try an unfamiliar flavour.|Ask a server for a surprising choice that suits your dietary needs.|25|1",
+    "Take a beginner’s class.|Choose something you expect to be terrible at. Introduce yourself to the teacher.|60|1",
+    "Say the difficult thank you.|Tell someone face to face exactly what their help meant.|10|0",
+    "Speak another language.|Practise a short introduction with a willing language partner. Try it without notes.|15|0",
+    "Go to a gig alone.|Choose a small local show. Stay through the opening act.|60|2",
+    "Admit you have no idea.|Ask someone to explain a reference you usually pretend to understand.|10|0",
+    "Read your writing aloud.|Give one willing listener a private reading of something you wrote.|10|0",
+    "Join the quiz.|Turn up at a social quiz welcoming solo players. Ask to join a team.|75|1",
+    "Pick the front row.|At your next public talk, take the seat you normally avoid.|45|0",
+    "Pitch a little idea.|Send a local club one specific suggestion and offer to help organise it.|15|0",
+    "Wear a colour you avoid.|Borrow something bright and wear it for your next walk.|20|0",
+    "Ask for a lesson.|Tell someone what they do beautifully and ask for ten minutes of tuition.|15|0",
+    "Draw in public.|Sketch a fountain or shopfront from a busy bench. Leave the sketchbook open.|20|0",
+    "Decline gracefully.|Turn down one optional invitation honestly and kindly without inventing an excuse.|5|0",
+    "Send a fan letter.|Tell a living artist which detail of their work stayed with you.|15|0",
+    "Order a table for one.|Take yourself for lunch. Ask for the seat with the best view.|45|2",
+    "Try an open choir.|Visit a drop-in singing group. Join the chorus on the first attempt.|60|1",
+    "Volunteer for the demonstration.|At a workshop, offer to be the first to try the new technique.|45|1",
+    "Ask a bookseller to choose.|Give three clues about your tastes and let them pick your next read.|20|1",
+    "Request a song.|Send a dedication to a local radio show using your first name.|10|0",
+    "Make a toast.|At dinner, stand and say three sincere sentences about someone present.|5|0",
+    "Join a conversation circle.|Find a public language exchange. Make one mistake and carry on talking.|40|0",
+    "Try an improv game.|Invite a friend to invent a scene with you. Accept every twist for five minutes.|10|0",
+    "Send a submission.|Find a free local writing call and send a short original piece.|45|0",
+    "Introduce two people.|With permission, bring two people together and explain why they might get along.|10|0",
+    "Ask for directions.|Put your map away in familiar surroundings. Ask for a scenic route to a landmark.|15|0",
+    "Wear something handmade.|Make a small paper badge and wear it outside for an afternoon errand.|20|0",
+    "Tell a true story.|Give friends a three-minute account of a glorious personal muddle.|10|0",
+    "Start a book discussion.|Post one thoughtful question in a reading group you usually browse silently.|10|0",
+    "Offer a trade.|Suggest a small skill swap to someone whose work you admire.|10|0",
+    "Try a drawing class.|Attend an open sketch group and share your page at the end.|60|1",
+    "Go first with an apology.|Own one small mistake in a conversation. Offer a specific way to put it right.|10|0",
+    "Lead a tiny expedition.|Invite friends to follow you on a short walk you have mapped yourself.|40|0",
+    "Make an ambitious request.|Ask a museum if a curator can answer a question about your favourite object.|15|0",
+    "Ask to hear your name.|If someone regularly mispronounces it, demonstrate the pronunciation you prefer.|5|0",
+    "Revisit a school subject.|Choose the subject you dreaded. Try one beginner exercise with fresh eyes.|20|0",
+    "Bring your own game.|Take a favourite board game to an open games night. Offer to teach it.|60|1",
+    "Back your own taste.|Play friends a song you secretly adore. Introduce it with absolutely no apologies.|10|0",
+    "Join a public reading.|Find an open mic with short slots. Read one minute of original work.|60|1",
+    "Make a phone booking.|Book a small outing by speaking to a person. Ask for their favourite time to visit.|10|0",
+    "Invite honest feedback.|Ask someone you trust for one thing you could do better. Listen to the whole answer.|15|0"
+  ],
+  [
+    "Buy a stranger a bunch of flowers.|Offer a small bouquet with a simple good wish. Let them decline easily.|15|1",
+    "Leave a glowing review.|Name one detail a local independent business got exactly right.|10|0",
+    "Make the next tea round.|Find out everyone’s particular preferences. Deliver the mugs without being asked.|15|1",
+    "Write to a manager.|Tell a business about a staff member who went the extra mile.|10|0",
+    "Return a treasured loan.|Give back something borrowed with a note about how you enjoyed it.|15|0",
+    "Take an extra portion.|Ask a busy neighbour what they can eat. Drop off a portion of your supper with ingredients listed.|30|1",
+    "Give a book a second reader.|Take a favourite paperback to a community book exchange. Slip a recommendation inside.|20|0",
+    "Pick up five pieces.|Use a litter picker to clear five safe scraps from a public path. Leave sharp items to professionals.|15|0",
+    "Fill a pantry gap.|Check a local food bank’s current list. Deliver one requested item.|25|1",
+    "Share a plant cutting.|Root a cutting from your own plant for a friend. Include its care instructions.|15|0",
+    "Write the quiet compliment.|Privately thank someone whose behind-the-scenes work usually goes unnoticed.|10|0",
+    "Make a miniature care parcel.|Choose three little comforts for someone having a long week. Drop them round.|25|1",
+    "Help with a form.|Offer someone a second pair of eyes on a confusing application. Let them handle private details.|20|0",
+    "Share the umbrella.|Offer a spare umbrella to a visitor caught by the rain.|5|0",
+    "Offer a dog walk.|Ask a familiar owner if they would like company on their next walk.|30|0",
+    "Celebrate the small victory.|Make a congratulatory card for a milestone that rarely gets one.|15|0",
+    "Give a proper introduction.|At a gathering, welcome a newcomer and introduce them to someone with a shared interest.|10|0",
+    "Send a useful photograph.|Offer to take a group photo on their camera so the photographer gets in too.|5|0",
+    "Buy the next loaf.|Ask a bakery with a pay-it-forward scheme to add a loaf to its tally.|10|1",
+    "Lend out your best tool.|Offer a neighbour a useful item for their next project. Show them how it works.|15|0",
+    "Put a memory in print.|Print a favourite photograph for someone in it. Date the back and add a line about the day.|20|1",
+    "Take the awkward chore.|Choose a household job everyone avoids. Do it quietly from start to finish.|25|0",
+    "Write to a former teacher.|Describe a lesson you still use. Send it through their school if appropriate.|20|0",
+    "Share a seat at lunch.|Invite someone new to join you for lunch. Leave the choice entirely theirs.|30|0",
+    "Support a local shelter.|Check an animal charity’s wish list and take in an item they need.|30|1",
+    "Pass on a warm coat.|Find a clean coat in good condition and a collection point accepting it.|30|0",
+    "Report a broken bench.|Send the council a precise location and a photo of something that needs fixing.|10|0",
+    "Make a welcome map.|Draw a newcomer a map of useful places nearby, including a favourite quiet corner.|20|0",
+    "Send a memory of someone missed.|Share one happy, specific memory with someone who would welcome hearing it.|10|0",
+    "Be the punctual one.|Arrive early for a group event and offer to put out chairs or pour water.|15|0",
+    "Offer a lift with bags.|Ask someone carrying shopping if they would welcome help. Wait for a yes.|10|0",
+    "Make a playlist for recovery.|Choose five gentle tracks for a friend who needs a breather. Send a personal dedication.|20|0",
+    "Thank a public service.|Send a short note to your library, park team or bus operator naming a recent kindness.|10|0",
+    "Mend something small.|Offer to sew on a missing button for someone who keeps forgetting.|15|0",
+    "Give an hour back.|Offer to take a routine errand off a friend’s hands this week.|60|0",
+    "Give a hobby a head start.|Gather spare art or craft supplies. Offer them to a beginner who wants to try.|20|0",
+    "Add a caption.|Improve an old public post of yours with a thoughtful image description or video captions.|15|0",
+    "Make a useful list.|Send a tired friend three nearby options for something they need, with opening times.|15|0",
+    "Help the next traveller.|Add a factual accessibility detail to a review of a place you know well.|10|0",
+    "Create a little cheering section.|Turn up at a public amateur match and applaud a good effort from each side.|35|0",
+    "Leave a note in a lunchbox.|Hide a kind sentence inside a packed lunch you make for someone.|5|0",
+    "Arrange a quiet visit.|Ask someone who spends a lot of time indoors whether they would like a short visit.|30|0",
+    "Water a garden.|Offer to tend a neighbour’s plants while they are away. Ask which ones prefer dry feet.|15|0",
+    "Find a missing credit.|Update something you shared to credit its original maker and link to their work.|10|0",
+    "Sort a charity shelf.|Ask a charity shop if they need help with a small sorting task. Follow their lead.|30|0",
+    "Sponsor a creative moment.|Buy a postcard from a local artist. Send it to someone who needs a smile.|15|1",
+    "Thank the host tomorrow.|Send the host a message the next morning naming the moment you most enjoyed.|5|0",
+    "Do the washing up elsewhere.|At your next shared meal, offer to tackle the dishes while the cook sits down.|20|0"
+  ],
+  [
+    "Find out why your street has its name.|Consult a local archive. Tell someone on the street what you discovered.|20|0",
+    "Trace a word home.|Choose an odd word from breakfast conversation. Follow its history through a dictionary.|10|0",
+    "Read the underside of a plate.|Look up the maker’s mark and estimate when the plate was made.|15|0",
+    "Unpick a magic trick.|Learn a simple coin illusion from a tutorial. Perform it for one willing sceptic.|25|0",
+    "Follow a raindrop.|Trace the likely route from your local stream to the sea on a map.|15|0",
+    "Learn to tie a bowline.|Practise with a shoelace until you can make the loop three times in a row.|15|0",
+    "Ask how bread rises.|Watch yeast bloom in warm water. Compare the bubbles with a plain glass of water.|15|1",
+    "Study a bus timetable.|Find the strangest destination reachable on one fare. Look up what happens there.|15|0",
+    "Decode a weather map.|Learn what the curved lines mean. Make a prediction for tomorrow and check it later.|15|0",
+    "Investigate a family name.|Find two possible origins of a surname. See which has better evidence.|20|0",
+    "Taste water properly.|Compare chilled and room-temperature drinking water in identical glasses. Write tasting notes.|10|0",
+    "Learn five signs.|Use a British Sign Language tutor’s video to practise five everyday greetings.|20|0",
+    "Find a forgotten invention.|Browse an invention museum online. Choose one contraption that deserves a comeback.|20|0",
+    "Measure your own stride.|Count your steps over a measured distance. Estimate the length of your street.|15|0",
+    "Investigate the humble zip.|Watch a zip close under magnification. Draw the slider’s job in three frames.|10|0",
+    "Read the sky’s clock.|Look up today’s daylight length and compare it with the opposite solstice.|10|0",
+    "Learn a new alphabet.|Choose a writing system unfamiliar to you. Learn enough letters to recognise one place name.|25|0",
+    "Choose a random atlas page.|Point with closed eyes. Find the nearest settlement and explore a local newspaper.|20|0",
+    "Find a painting’s ingredients.|Research how one historical pigment was made. Locate it in a museum painting online.|20|0",
+    "Measure a shadow.|Compare your height with your shadow. Use the ratio to estimate a nearby tree’s height.|15|0",
+    "Discover a lost trade.|Pick an obsolete occupation from a census. Reconstruct the tools of the job.|20|0",
+    "Learn how a piano works.|Watch a cutaway demonstration. Explain what happens between finger and string.|15|0",
+    "Count the stars in a square.|Frame a small patch of night sky with your fingers. Compare two patches.|15|0",
+    "Trace the journey of breakfast.|Check the origins of three ingredients. Plot the longest journey on a map.|20|0",
+    "Make a paper bridge.|Span two books with paper. Try different folds to carry the most coins.|20|0",
+    "Learn to read a contour.|Find a familiar hill on a map. Predict the steepest side from the lines.|15|0",
+    "Investigate a superstition.|Ask two people for the rule they grew up with. Research one possible origin.|20|0",
+    "Visit the dictionary next door.|Look up a familiar word. Learn the unfamiliar entries immediately above and below it.|10|0",
+    "Test your internal clock.|Close your eyes and signal when a minute has passed. Compare three attempts with a timer.|5|0",
+    "Explore a new time zone.|Find somewhere waking up as you eat supper. Read its morning headlines.|15|0",
+    "Turn a glass into an instrument.|Tap a drinking glass gently with a wooden spoon. Add water and listen for the pitch change.|10|0",
+    "Find the story behind a logo.|Choose a familiar emblem and track down its earliest version.|15|0",
+    "Read a recipe from another century.|Find one in a digitised cookbook. Translate the old measurements into modern ones.|20|0",
+    "Discover what lives under your town.|Look at a geological map. Identify the bedrock beneath your nearest park.|20|0",
+    "Study a stamp’s journey.|Examine a postmark with a magnifying glass. Work out where and when it travelled.|10|0",
+    "Take a census of clocks.|Compare every clock in your home. Find out which one keeps the best time.|10|0",
+    "Find a local first.|Search your town’s history for its first cinema, railway or telephone exchange.|20|0",
+    "Explore the shape of sound.|Stretch elastic bands around a box. Compare the notes made by three different lengths.|15|0",
+    "Learn a new card game.|Choose a game from another country. Play a practice round with the rules open.|30|0",
+    "Investigate a borrowed phrase.|Find an expression English borrowed from another language. Translate it literally.|10|0",
+    "Learn to spot a typeface.|Compare the lowercase g in five printed examples. Identify one font by name.|20|0",
+    "Build a compass rose.|Mark north on a sketch of your room. Add four distant cities in their true directions.|15|0",
+    "Read a historical menu.|Find an old banquet menu in an archive. Research the most mysterious course.|20|0",
+    "Discover a constellation’s myth.|Look up two cultural stories about the same stars. Sketch both figures.|20|0",
+    "Learn where your water begins.|Check your supplier’s information for your local water sources. Find one on a map.|15|0",
+    "Explore an animal’s eyesight.|Look up a scientific illustration of how a bee sees a flower. Compare it with a photograph.|15|0",
+    "Listen to a disappearing dialect.|Find a regional speech archive. Learn one local word you have never heard.|15|0",
+    "Start a cabinet of questions.|Write down ten things you have always wondered. Find a reliable answer to the oddest one.|25|0"
+  ]
+];
+</script><script>window.monthly = [
+  [
+    "Feed six people.|Invite six people to supper, including two who have never met. Cook one enormous dish and let everyone help themselves. Ask everyone to bring a song that reminds them of being seventeen.|One evening|2",
+    "Return to your starting line.|Meet someone you grew up with at the gates of your old school. Walk the long way home and see who remembers the most names.|Half a day|1",
+    "Borrow a Sunday.|Spend a whole Sunday doing someone else's favourite things with them, right down to how they like their eggs.|One day|1",
+    "Run a family radio show.|Invite relatives or friends to bring a song and a story. Take turns presenting each track over Sunday lunch and send everyone the playlist.|Half a day|1",
+    "Swap your specialities.|Teach a friend to make your signature dish in the morning. In the afternoon, wash up while they teach you theirs.|One day|2",
+    "Hold a family film première.|Ask relatives for short clips from their everyday lives. Stitch them together, make popcorn and invite everyone to a screening, in person or online.|One day|1",
+    "Trade home towns.|Pair up with someone who grew up nearby. Spend the morning touring their childhood haunts and the afternoon showing them yours.|One day|1",
+    "Take a neighbour for a stroll.|Invite a neighbour to show you three places they love nearby. End at one of yours and tell them why it matters.|Half a day|0",
+    "Throw a breakfast party.|Invite friends round early on a Saturday. Make a mountain of toast and ask everyone to bring something to put on it.|One morning|1",
+    "Stage a living-room quiz.|Ask each guest to write five questions on their pet subject. Award a ridiculous homemade trophy to the winning team.|One evening|0",
+    "Make a map of us.|With someone you love, draw a map of the places where your best stories happened. Spend the afternoon revisiting one of them.|Half a day|0",
+    "Go on a double first date.|Pair up with a friend. Each of you invites someone the other has never met. Find a park bench big enough for four and unpack a picnic.|Half a day|1"
+  ],
+  [
+    "Make a newspaper for one street.|Collect three local stories with permission, sketch the weather and invent a crossword. Fold a sheet into four pages and deliver a copy to a contributor.|One day|1",
+    "Turn your kitchen into a print shop.|Carve a simple shape into a potato, mix two paint colours and print a repeating pattern on a length of brown paper. Wrap a present in it.|Half a day|1",
+    "Shoot a silent film.|Tell a story in ten shots with a phone, a friend and one mysterious parcel. Screen it after dinner with live sound effects.|One day|0",
+    "Open a gallery in your hallway.|Make six tiny pictures on a single theme. Hang them at eye level, write labels and give a friend a private view.|One day|1",
+    "Write a radio play.|Give two characters a secret and five minutes to reveal it. Record every sound effect with things you can find in the kitchen.|Half a day|0",
+    "Design a flag for your town.|Spend the morning sketching local landmarks. Turn three of them into simple shapes, choose two colours and fly a paper prototype at home.|One day|1",
+    "Make a book from one sheet.|Fold and cut an eight-page zine. Fill it with the most peculiar things you saw on today's walk and give the first edition to a friend.|Half a day|0",
+    "Build a theatre in a box.|Turn a shoebox into a stage. Cut out paper actors, improvise a curtain and perform a three-minute tragedy involving a missing sock.|Half a day|1",
+    "Compose a day in sounds.|Record a kettle, a gate, footsteps and six other sounds from your day. Arrange them into a one-minute piece and give it a grand title.|One day|0",
+    "Paint the same view three times.|Set up beside a window at breakfast, lunch and dusk. Make a small painting each time, changing the colours as the light shifts.|One day|1",
+    "Give an old shirt a second act.|Pick a worn shirt and turn it into a bag, cushion cover or set of napkins. Keep one pocket in an unexpected place.|Half a day|1",
+    "Create a family font.|Ask friends or relatives to draw letters until you have the whole alphabet. Cut them out and use them to make a birthday card.|Half a day|0"
+  ],
+  [
+    "Sleep under the stars.|Find a permitted campsite with a view of the sky. Pack warm bedding, a torch and something good for breakfast. Learn the name of a constellation and find it before bed.|One night|2",
+    "Follow a river through town.|Choose a public riverside path and follow it from the outskirts into town. Pause at each bridge to see how the banks have changed.|Half a day|0",
+    "Make a bark atlas.|Take paper and wax crayons to an arboretum that allows rubbings. Compare the patterns of six trees and label each with its name.|Half a day|1",
+    "Go on a miniature safari.|Take a magnifying glass to a park. Choose a square metre of ground and spend an hour spotting its inhabitants, then draw a field guide at home.|Half a day|0",
+    "Meet the dawn chorus.|Join a local bird walk early in the morning. Learn three calls and try to recognise them on the way home.|One morning|1",
+    "Find five shades of green.|Take a woodland walk with a little paintbox. Mix the colours of five different leaves, leaving the leaves on their branches.|Half a day|1",
+    "Spend a day in a bird hide.|Borrow binoculars, pack lunch and settle into a public hide. Keep a log of arrivals and departures like a stationmaster.|One day|1",
+    "Visit a tree older than your house.|Find a veteran tree open to visitors. Draw its outline, then look up what was happening locally when it was a sapling.|Half a day|0",
+    "Make a beach museum.|Visit a beach on a falling tide. Photograph ten curious finds where they lie and make a digital exhibition with names and captions.|Half a day|1",
+    "Turn a windowsill into a meadow.|Choose native flowers suitable for pots, plant a small collection and draw a plan of what you hope will come up.|Half a day|1",
+    "Spend a day chasing clouds.|Choose a wide stretch of sky. Photograph it on the hour from the same spot and play the pictures back as a tiny weather film.|One day|0",
+    "Take the long way to lunch.|Choose a picnic spot on a public footpath with a view. Walk there by a route you have never tried and eat facing the horizon.|Half a day|1"
+  ],
+  [
+    "Become a one-night critic.|Book the smallest theatre you can find. Write a review on the back of your programme before reading what anyone else thought.|One evening|2",
+    "Let a painting choose your lunch.|Find a still life in a gallery. Take a list of the edible things in it to the market and assemble your own version at home.|Half a day|1",
+    "Become a festival regular for a day.|Find a local festival and pick three events you know nothing about. Stay for the questions at the end of each.|One day|2",
+    "See the understudies of the art world.|Visit a student degree show or an open studio. Ask an artist which piece took the longest and what went wrong along the way.|Half a day|0",
+    "Listen to a whole orchestra warm up.|Arrive early for a concert, follow one instrument through the tuning and see whether you can pick it out again in the finale.|One evening|2",
+    "Visit a museum backwards.|Start in the last room and work your way towards the entrance. Write your own opening label when you get home.|Half a day|1",
+    "Eat your way through a novel.|Choose a meal from a favourite book, cook it and read the passage aloud before the first bite.|One evening|2",
+    "See a play above a pub.|Find a tiny fringe theatre, pick a play by a writer new to you and discuss the ending over a drink afterwards.|One evening|2",
+    "Take a tour of public sculpture.|Plan a walking route between five public works. Give each a new title before reading the plaque.|Half a day|0",
+    "Go to a folk session.|Find an open session that welcomes listeners. Ask someone for the name of a tune you like and find another version at home.|One evening|1",
+    "Hold a film festival for two.|Choose two films from the same country made decades apart. Print tickets, make an interval snack and compare the street scenes.|One evening|1",
+    "Spend the afternoon in an archive.|Book a visit to a local collection. Ask to see a programme, menu or poster from the year you were born.|Half a day|0"
+  ],
+  [
+    "Take the slow train.|Open a railway map and find a town you have never heard of within two hours of home. Buy a return ticket and give yourself the day to explore. Ask a local where they would go for lunch. Bring home a postcard.|One day|2",
+    "Tour the town by its clocks.|Locate four public clocks. Visit each on the hour and note which keeps the best time and which has the loveliest chime.|Half a day|0",
+    "Ride to the end of the line.|Take a local bus all the way to its terminus. Check the return timetable and spend the gap finding the best view nearby.|Half a day|1",
+    "Visit your town as a tourist.|Start at the visitor centre, take a walking tour and send yourself a postcard describing the day as if you'd just arrived.|One day|1",
+    "Go island hopping on foot.|Find a public footbridge to a river island or a park surrounded by water. Take a book, lunch and a map of your tiny new kingdom.|Half a day|1",
+    "Follow the blue plaques.|Find a street with several commemorative plaques. Walk between them and discover which of the former residents might have met.|Half a day|0",
+    "Find the smallest museum nearby.|Look for a collection devoted to a single object, trade or person. Ask the person at the desk which exhibit deserves more attention.|Half a day|1",
+    "Cross town by water.|Choose a ferry, waterbus or canal boat. Get off at an unfamiliar stop and spend an hour exploring the opposite bank.|Half a day|2",
+    "Make a map of good benches.|Test six public benches on a long walk. Score the view, conversation potential and proximity to cake. Send your map to a friend.|Half a day|0",
+    "Seek out a vanished railway.|Find a former line converted into a public trail. Follow it to an old station and count the clues left by the trains.|One day|1",
+    "Let a market plan your Saturday.|Find a market in a neighbourhood you rarely visit. Ask three stallholders for a recommendation nearby and follow one.|Half a day|1",
+    "Find a place with your name.|Look for a street, hill or village that shares part of your name. Visit it and take the most formal portrait possible beside the sign.|One day|2"
+  ],
+  [
+    "Turn up to a rehearsal.|Ask a local amateur theatre group about an open rehearsal. Try a cold reading opposite someone you have just met.|One evening|0",
+    "Take the microphone.|Book a short slot at a friendly open mic. Practise a poem or a funny story, then give it its first public outing.|One evening|1",
+    "Try the instrument you always wanted.|Book an introductory lesson and borrow an instrument. Ask your teacher for one small thing you can play by the end.|Half a day|2",
+    "Eat at the best table for one.|Book lunch somewhere you've been saving for a special occasion. Wear something you love and order the pudding you really want.|Half a day|2",
+    "Join a rehearsal.|Find a choir with an open evening. Stand beside someone who knows the tune and sing the last chorus at full volume.|One evening|1",
+    "Say yes to improvisation.|Book a beginners' improv session. Volunteer for a scene before the break and give your character an extravagant occupation.|One evening|2",
+    "Bring a sketchbook into public.|Sit in a busy square and draw the buildings for an hour. Leave the rubber at home and date the finished page.|Half a day|0",
+    "Be the first to ask a question.|Go to a public talk on a subject you care about. Write down one honest question and put your hand up when the speaker finishes.|One evening|0",
+    "Pitch a small idea.|Spend a morning shaping an idea for a local club, exhibition or event. Take it to a potential host and ask what it would take to run it.|Half a day|0",
+    "Try a circus skill.|Join a supervised beginners' workshop. Pick juggling, plate spinning or a balance trick and practise until you can show someone one move.|Half a day|2",
+    "Go to a gathering where you know nobody.|Choose a public meet-up built around a hobby you enjoy. Introduce yourself to the organiser and find out how the group began.|One evening|1",
+    "Submit something under your own name.|Finish a photograph, essay or illustration and send it to an open call you admire. Celebrate pressing send with a walk.|Half a day|0"
+  ],
+  [
+    "Open a pop-up repair desk.|Invite neighbours to bring a garment missing a button. Put the kettle on and teach each other simple mending over biscuits.|Half a day|1",
+    "Cook a second supper.|Ask a busy friend what they would like for dinner and check any dietary needs. Make double and deliver their half with a note about reheating.|Half a day|1",
+    "Give a path a spring clean.|Join an organised litter pick. Work your way along a familiar path and take a before-and-after photograph from the same spot.|Half a day|0",
+    "Be someone's moving crew.|Offer a few hours to a friend who's moving or rearranging their home. Arrive with labels, a thick pen and the makings of a tea break.|Half a day|1",
+    "Put on a private concert.|Ask someone who spends a lot of time at home for five favourite recordings. Bring them round and listen together, with time for the story behind each.|Half a day|0",
+    "Give a carer a free afternoon.|Ask a carer you know which everyday errands you could take off their hands. Clear a Saturday afternoon and do the whole list you've agreed.|Half a day|0",
+    "Make a little library bloom.|Find a community book exchange. Choose three good books from home, tuck a handwritten recommendation inside each and walk them over.|Half a day|0",
+    "Help backstage.|Ask a local amateur theatre if it needs volunteers for a show. Spend an evening taking tickets, making tea or helping with props.|One evening|0",
+    "Turn spare wool into warmth.|Join a charity knitting group, check what it needs and spend an afternoon making a square or a hat to its pattern.|Half a day|1",
+    "Make someone's photos last.|Help a relative scan a box of fading photographs. Let them dictate the captions and leave them a labelled digital copy.|Half a day|0",
+    "Give the organisers a day off.|Arrange to run a regular club meeting for the people who usually do it. Handle everything from putting out chairs to locking up by agreement.|Half a day|0",
+    "Plant something for everyone.|Join a community garden workday. Ask which bed needs the most help and stay to put away the tools.|Half a day|0"
+  ],
+  [
+    "Find out how the paper gets made.|Ask a local newspaper or community magazine if you can visit on production day. Trace a single story from tip to printed page.|Half a day|1",
+    "Find out where your water goes.|Trace a local stream on a map to the sea. Walk one accessible stretch and draw the rest of its journey on a postcard.|Half a day|0",
+    "Interview a craftsperson.|Arrange a visit to a workshop open to the public. Ask which tool gets the most use and how long it took to learn one ordinary-looking movement.|Half a day|1",
+    "Unpick a street name.|Choose the oddest street name nearby. Visit the library and compare old maps until you find a likely explanation. Walk the street with your new theory.|Half a day|0",
+    "Run a blind tasting.|Choose three varieties of the same fruit. Ask a friend to label the slices with letters and compare notes on scent, texture and flavour before the reveal.|One afternoon|1",
+    "Make a clock from a shadow.|On a sunny day, stand a stick in a pot and mark the tip of its shadow every hour on paper. Guess the next mark before you check.|One day|0",
+    "Find the oldest thing in your kitchen.|Choose an inherited utensil or an appliance with a maker's mark. Spend the afternoon tracing its design and where it came from.|Half a day|0",
+    "Spend a morning with a beekeeper.|Book a visitor session at an apiary or honey farm. Find out which local flowers influence the flavour and ask to compare two harvests.|One morning|2",
+    "Trace the life of a loaf.|Visit a bakery and ask where the flour comes from. Trace it back to a mill or farm and draw the route on the bread bag.|Half a day|1",
+    "Learn the language of buildings.|Borrow an architecture guide and pick a street. Find five features you can now name and sketch each beside its new word.|Half a day|0",
+    "Test a paper aeroplane theory.|Build three paper planes with different wings. Fly each five times in a clear indoor space and award prizes for distance and the most elegant landing.|One afternoon|0",
+    "Ask a librarian for a mystery.|Ask for a book on a subject you've never considered. Spend the afternoon following one footnote into a second book and see where you end up.|Half a day|0"
+  ]
+];
+window.grand = [
+  [
+    "Gather the scattered branches.|Invite relatives from different generations to a weekend together. Ask each for a recipe, a photograph and a story. Make a tiny family cookbook to send round afterwards.|3 days|2",
+    "Trade weekends with a friend.|Spend a weekend in a friend's home town following their favourite rituals. Return the invitation on another weekend and make a joint guide to the two places.|Two weekends|2",
+    "Go back to the beginning together.|Travel with a parent, relative or old friend to a place that shaped their childhood. Let them lead the walks and record their stories with permission.|3–4 days|3",
+    "Start a travelling supper club.|Gather four households for four evenings in a row. Each host cooks one course as a full meal, from a glorious soup night to an all-pudding finale.|4 evenings|2"
+  ],
+  [
+    "Make something wonderful.|Set aside a long weekend to paint a picture, write a story or compose a piece of music. Give yourself the time to finish something. Invite a friend to the opening night of your one-person exhibition.|3 days|2",
+    "Learn to throw a pot.|Book a short ceramics course that includes firing. Start with a lump of clay and make a pair of cups for someone you like having tea with.|2–4 days|3",
+    "Illustrate a whole village.|Spend a week drawing one village, a shopfront at a time. Ask people for their favourite corners and turn the finished drawings into a fold-out map.|One week|1",
+    "Make a documentary on your doorstep.|Choose a local tradition and ask three people involved to be filmed. Shoot over a weekend, edit a five-minute film and hold a screening for the cast.|4 days|0"
+  ],
+  [
+    "Head for the hills.|Choose a long-distance walking route suitable for your experience. Plan a few days of walking between villages, with somewhere comfortable to sleep each night. Keep a diary of the people you meet along the way.|4–7 days|3",
+    "Follow the spring north.|Plan a rail journey between three gardens at different latitudes during flowering season. Look for the same tree or flower at each stop and compare its progress.|4–6 days|3",
+    "Go on a dark-sky holiday.|Choose a place known for dark skies and book a few nights around a new moon. Join a guided stargazing evening and draw the sky from memory the next morning.|3 nights|3",
+    "Keep a watch on one wild place.|Return to the same patch of park or woodland every day for a fortnight. Keep a field diary of new arrivals, weather and the lives of its smallest residents.|14 days|0"
+  ],
+  [
+    "Walk an ancient path.|Choose a section of a historic pilgrimage route. Arrange your overnight stops, pack lightly and set out on foot. Write yourself a letter on the first day and open it on the last.|One week|3",
+    "Follow a painter home.|Choose an artist whose landscapes you love. Visit the region where they worked, find two of their viewpoints and spend a day sketching a third of your own.|3–5 days|3",
+    "Become a festival volunteer.|Apply for a volunteer place at a literary, music or film festival. Work your agreed shifts and use the gaps to discover three acts you've never heard of.|3–5 days|2",
+    "Give a decade its own weekend.|Pick a decade. Over two days, read its newspapers in a digital archive, cook from its recipes, watch its films and dress for a final period supper.|2 days|1"
+  ],
+  [
+    "Cross a border.|Choose a country you have never visited. Find a town that intrigues you, learn a few words of the language and spend several days getting to know it. Eat breakfast at the same café every morning until someone recognises you.|3–5 days|3",
+    "Visit the other end of the map.|Open a regional map and choose the furthest town you can reach by public transport. Spend a night there and return by a different route with a stop for lunch.|2–3 days|2",
+    "Live by the sea.|Spend a week in a small coastal town. Shop locally, cook simply and make a ritual of an evening stroll. Learn the names of three boats in the harbour.|One week|3",
+    "Tour your own postcode.|Divide your neighbourhood into seven slices on a map. Explore one each day and compile a personal guide with one unexpected discovery per slice.|One week|0"
+  ],
+  [
+    "Learn to sail.|Book a beginner sailing course and learn how to move across the water using the wind. Learn to tie a bowline before your first lesson.|2–5 days|3",
+    "Take a solo city break.|Choose a city you've always wanted to see. Book two nights, plan the first morning and give yourself the rest of the trip to follow your own interests.|3 days|3",
+    "Get on stage for real.|Join a short theatre course that finishes with a performance. Take a speaking part, learn the cues and invite someone you trust to the last night.|3–7 days|2",
+    "Host a show from scratch.|Recruit three friends with hidden talents, borrow a room and spend a week producing a tiny variety show. Stand up on the night and introduce every act yourself.|One week|1"
+  ],
+  [
+    "Give a week to a landscape.|Join an organised conservation holiday doing practical work on a habitat you care about. Ask the team how to see the results when you return next year.|5–7 days|2",
+    "Build a neighbourhood repair weekend.|Find experienced menders and a willing venue. Spend Saturday setting up a clothes repair café and Sunday helping neighbours give much-loved garments another season.|2 days|1",
+    "Record a life in chapters.|Ask someone whose stories you treasure to sit for three short interviews. Edit the recordings into chapters, check they're happy with them and give them the finished collection.|3 days|0",
+    "Put together a welcome guide.|Spend a week finding free activities, accessible routes and useful local services for newcomers. Check opening times and offer your finished guide to a community centre.|One week|0"
+  ],
+  [
+    "Go back to school for a week.|Pick a subject you wish you'd studied. Build a five-day timetable from library books, public lectures and a field trip, then teach a friend your favourite lesson.|5 days|0",
+    "Dig into the past.|Join a supervised community archaeology programme open to beginners. Learn how a site is recorded and keep a sketchbook of the evidence you help uncover.|3–7 days|2",
+    "Learn a language at the market.|Book a short language course abroad. Each morning take a shopping list to a local market and practise a new question. Cook a farewell meal with what you buy.|One week|3",
+    "Trace one object across a century.|Pick an everyday object that existed a hundred years ago. Spend a long weekend tracing its design through catalogues, museum collections and antique shops. Make an illustrated timeline.|3 days|1"
+  ]
+];
+</script><script>;(() => {
+let serial=0;
+window.art=(title,categoryIndex)=>{
+ const id='lal'+(++serial), ink='#202a24',red='#ed5032',cream='#fff5da',blue='#2949b5',pink='#f9b9cd',yellow='#ffda52',green='#36825c',mint='#b3d5bb';
+ const seed=[...title].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0);
+ const accent=[blue,red,green,'#963e62'][seed%4],alt=[red,blue,red,blue][seed%4];
+ const g=(t,body)=>'<g transform="'+t+'">'+body+'</g>';
+ const move=(name,d,body,origin='170px 103px',delay=0)=>'<g class="lalMotion" style="transform-origin:'+origin+';animation:lal'+name+' '+d+'s '+(name==='Spin'||name==='Slide'?'linear':'ease-in-out')+' '+delay+'s infinite">'+body+'</g>';
+ const p=(d,f='none',s=ink,w=3)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+ const c=(x,y,r,f,s=ink,w=3,ry=r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+ const rect=(x,y,w,h,r,f,s=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+s+'"/>';
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const star=(x,y,r,col=ink)=>g('translate('+x+' '+y+') scale('+r/10+')',move('Spark',2.2,p('M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z',col,'none'),'0 0',-(x%9)/4));
+ const stars=(col=ink)=>star(48,55,14,col)+star(281,38,10,col)+star(290,149,16,col)+star(72,170,7,col);
+ const clip=(shape,body)=>'<defs><clipPath id="'+id+'">'+shape+'</clipPath></defs><g clip-path="url(#'+id+')">'+body+'</g>';
+ const shadow=c(170,186,83,ink,'none',0,4);
+ const heart=(f)=>p('M0 30C-9 22-38 5-33-15Q-27-39 0-20Q26-39 33-15C38 5 9 23 0 30Z',f);
+ const flowers=(x,y,s,col)=>g('translate('+x+' '+y+') scale('+s+')',repeat(7,i=>g('rotate('+i*360/7+')',c(0,-17,9,col,ink,2,14)))+c(0,0,10,yellow,ink,2));
+ function telephone(){
+ const cord=p('M106 78C36 86 55 171 78 153S46 119 35 160Q26 194 71 187')+repeat(10,i=>g('translate('+(74+i*6)+' '+(185-i*.9)+') rotate(-25)',c(0,0,7,'none',ink,2.4,10)));
+ const base=p('M111 90L82 156Q77 173 95 179L235 185Q264 185 265 168L257 151 225 83Z',ink)+p('M116 81Q121 69 139 70L211 71Q226 69 234 87L261 151Q268 166 248 170L100 166Q79 165 88 148Z',red)+p('M113 85 96 138M230 91l19 49','none',cream)+c(174,119,49,ink,ink,3,39)+c(174,115,47,cream,ink,3,37)+repeat(10,i=>c(174+36*Math.cos(i*.56+.28),115+28*Math.sin(i*.56+.28),6.1,ink,'none',0,5.1))+c(174,115,20,red,ink,3,15)+p('M164 113q10-8 20 0M166 120h16','none',cream,2)+p('M108 87 111 58h13l6 29m82-3 3-28h14l4 31',red);
+ const handset=p('M75 77Q55 67 72 46Q92 20 147 17Q212 12 257 37Q280 51 272 72L254 87Q242 94 222 80L214 66Q166 49 127 66L118 84Q103 96 75 77Z',ink)+p('M71 68Q60 51 84 36Q124 10 189 16Q243 19 265 42Q281 60 262 73Q248 83 227 69L214 54Q166 39 128 55L116 72Q100 86 71 68Z',red)+p('M84 42Q127 15 187 24M72 59q15 12 37 9M229 63q12 12 31 4','none',cream,3.4);
+ return g('rotate(-8 175 108)',cord+move('Shake',3.8,base)+move('Ring',3.8,handset,'170px 55px'))+move('Marks',3.8,p('m54 45-18-9m24-6-9-17m-5 47-20 1M281 41l13-17m-5 30 23-5m-21 17 20 7')+'<text transform="rotate(10 290 100)" x="278" y="106" font-size="21" font-family="Georgia,serif" font-style="italic" font-weight="bold" fill="'+ink+'" stroke="none">ring!</text>')+star(306,128,17)+star(45,99,10)+star(288,159,7);
+ }
+ function train(){
+ const loco=p('M34 73Q34 57 53 57H182V143H34Z',cream)+p('M27 58H189v9H27Z',ink)+p('M34 112H182V134H34Z',red)+repeat(4,i=>g('translate('+(45+34*i)+' 77)',rect(0,0,24,24,4,blue)+p('M4 16 18 3','none',cream,2)))+p('M190 140V62h50v26h54v52Z',red)+p('M185 55h60v10h-60Z',ink)+rect(199,72,29,27,3,cream)+p('M265 89V62h-6V52h31v10h-6v27ZM185 129h122v15H185Z',ink)+c(293,105,9,yellow)+[58,97,153,213,268].map(x=>g('translate('+x+' 145)',move('Spin',1.1,c(0,0,14,ink)+c(0,0,9,cream)+p('M-9 0H9M0-9V9'),'0 0'))).join('');
+ return clip(rect(3,1,334,196,10,ink),c(89,65,38,red)+p('M-15 160Q65 78 151 146Q239 85 358 144V188H-15Z','#70936c')+g('rotate(-5 170 120)',p('M-9 157H350M-9 171H350')+move('Slide',1,repeat(12,i=>p('M'+i*40+' 153l-12 23')))+move('Chug',.45,loco)+repeat(4,i=>move('Steam',2.3,c(273,45,10,cream,'none'),'273px 45px',-.57*i))))+star(34,25,11)+star(151,29,7);
+ }
+ function globe(){
+ const world=c(170,103,72,mint)+p('M130 44Q154 60 120 79L101 90Q110 111 137 105L156 122 149 146 162 169 188 146 193 118 166 102 161 82 185 62 179 32Q148 29 130 44ZM201 40Q183 58 196 74L219 76 208 105 221 127 239 120Q250 75 201 40Z',green)+p('M102 83Q169 123 240 88M108 140Q154 165 232 144M170 31Q102 107 170 175M170 31Q227 109 170 175','none',ink,1.7);
+ const plane=g('translate(170 18) scale(.58) translate(-220 -71)',p('M172 61 199 63 225 27 242 28 231 63 277 62Q307 70 277 79L231 80 239 113 223 113 200 80 175 79 156 96 144 95 153 72 144 49 158 49Z',cream,ink,4)+p('M203 63 226 27 242 28 231 63M201 80 223 113 239 113 231 80',red)+p('M252 69h14m-29 1h3m-14 0h3m-14 0h3','none',ink,4));
+ return move('Float',3,world)+'<g stroke-dasharray="6 7">'+c(170,103,88,'none',cream,2)+'</g>'+move('Spin',11,plane)+stars(cream);
+ }
+ function poem(){
+ return g('rotate(-9 160 110)',rect(100,18,139,169,1,ink)+rect(93,12,139,169,1,cream)+repeat(6,i=>p('M110 '+(46+i*20)+'h100','none','#95b1bd',1.5))+p('M120 43q12-19 18-3t17-3q4 21 18 2t25 1M119 62q12-15 18-2t19-1q6 11 13-1M120 83q18-17 20 0t21-6q15 21 24-1')+p('M118 140q18-20 23 1t30-2','none',red))+move('Write',3,g('translate(-15 -25) rotate(32 225 110)',p('M212 8h26v146l-13 30-13-30Z',yellow)+p('M212 8h26v20h-26z',red)+p('M212 154h26l-13 30Z',cream)+p('M221 175h8l-4 9Z',ink)))+stars();
+ }
+ function camp(){
+ return move('Float',3,c(251,52,31,yellow))+p('M15 163 93 38 134 94 190 16 319 163Z','#688e79')+p('M63 87 93 38 127 84 102 73 91 88 81 72ZM148 75 190 16 238 72 204 58 191 74 174 53Z',cream)+p('M7 156q116-42 321 0v30H7Z','#385e46')+p('M84 173 153 74 224 173Z',yellow)+p('M153 74h50l75 99h-54Z',red)+p('M127 173 153 101 178 173Z',ink)+p('M153 74v-19')+star(45,30,11,cream)+star(303,83,12,cream)+star(65,111,8,cream);
+ }
+ function coffee(){
+ return c(170,148,128,cream,ink,3,38)+c(170,143,105,pink,ink,3,25)+p('M123 128V50h95v78Q170 153 123 128Z',red)+c(170,50,47.5,cream,ink,3,14)+c(170,51,39,'#75432c',ink,3,9)+p('M218 65q64-11 38 39-12 20-38 14v-16q39 4 26-21l-26 3Z',red)+repeat(3,i=>move('Rise',2.4,p('M'+(149+i*25)+' 43q-15-17 2-34'),'170px 103px',-.8*i))+star(75,64,15)+star(282,112,12);
+ }
+ function letter(){
+ return shadow+move('Float',3.3,g('rotate(-8 170 110)',p('M78 83 170 18 262 83v86H78Z',accent)+rect(102,41,136,104,4,cream)+p('M78 83 170 144 262 83v86H78Z',yellow)+p('M78 169 170 110 262 169Z',cream)+g('translate(170 77) scale(.8)',move('Pulse',1.8,heart(red),'0 0'))))+stars();
+ }
+ function palette(){
+ return shadow+g('rotate(-12 165 100)',p('M195 26C264 35 288 125 227 159S63 157 74 92Q79 55 105 63C138 83 155 79 143 53Q139 19 195 26Z',cream)+c(110,100,10,mint)+[red,yellow,green,blue,pink].map((col,i)=>c([181,218,233,206,167][i],[48,65,101,135,146][i],13,col)).join(''))+move('Write',4,g('rotate(39 164 104)',p('M150 123Q148 11 160 8T168 123Z',accent)+rect(148,116,22,25,2,yellow)+p('M148 141C118 174 159 168 160 186Q180 167 170 141Z',alt)))+stars();
+ }
+ function nature(){
+ const wing=p('M0 0C-108-147-113-4-48 5Q-94 59-35 63Q-6 59 0 0Z',accent)+p('M-3 1-72-45M-5 5-48 44M-6 2-48 5','none',cream,2)+c(-57,-29,14,yellow)+c(-36,29,9,pink)+c(-74,-9,4,cream,'none');
+ return flowers(65,151,.9,cream)+flowers(275,164,.75,red)+move('Float',2.4,g('translate(170 96) rotate(-8)',move('Flap',1.8,wing+g('scale(-1 1)',wing),'0 0')+c(0,7,6,ink,ink,3,35)+p('M0-22Q-15-55-23-42M0-22Q15-55 23-42')))+star(49,45,13)+star(284,63,9);
+ }
+ function culture(){
+ return shadow+g('rotate(6 170 105)',rect(79,24,182,147,12,accent)+rect(79,157,182,14,6,ink)+move('Spin',6,c(158,90,62,ink)+repeat(4,i=>c(158,90,38+i*5,'none','#646557',1.2))+c(158,90,25,yellow)+c(158,90,6,cream)+p('M145 77Q159 65 171 78','none',red,5),'158px 90px')+c(238,49,10,cream)+p('M238 49 231 102 204 125','none',ink,9)+p('M238 49 231 102 204 125','none',cream,4)+g('rotate(-35 205 125)',rect(193,118,25,14,3,red)))+move('Rise',3,p('M37 87V52l26-8v35','none',ink,4)+c(29,88,9,ink,ink,3,6)+c(55,80,9,ink,ink,3,6))+star(300,85,14)+star(45,133,10);
+ }
+ function map(){
+ return shadow+g('rotate(-8 170 109)',p('M68 55 138 31 204 56 272 33V151L204 175 138 151 68 175Z',cream)+p('M138 31 204 56V175L138 151Z',mint)+p('M68 112Q94 92 116 118T190 121 272 84','none',blue,10)+'<g stroke-dasharray="4 7">'+p('M91 141Q85 57 149 77T227 103')+'</g>'+p('M83 135l17 12m-16 4 14-21','none',red,5))+move('Float',2.6,p('M230 105Q173 46 209 23C242-3 297 35 230 105Z',red)+c(230,47,13,cream))+stars();
+ }
+ function balloon(){
+ return stars()+move('Float',3.3,p('M147 139C-30-14 373-37 193 139Z',accent)+p('M147 139C38-19 303-30 193 139Z',cream)+p('M159 139C105-30 235-30 181 139Z',red)+p('M147 139H193L185 162H155Z','none')+p('M151 161H189L185 187H155Z',yellow)+p('M154 170H186'))+move('Rise',4,p('M25 121q-8-16 11-16 15-33 33 0 23 0 17 16z',cream));
+ }
+ function bouquet(){
+ return stars()+move('Sway',3.6,p('M165 172 92 65 242 62 175 172Z',green)+p('M161 145Q66 140 70 87Q121 89 161 145M181 131Q240 71 274 98Q261 131 181 131',mint)+flowers(117,69,1.3,red)+flowers(170,48,1.2,cream)+flowers(220,67,1.25,accent)+flowers(166,88,1.15,pink)+p('M104 108 192 187 150 187 227 101 163 120Z',cream)+p('M162 155Q117 119 121 154T162 155Q210 112 209 152T162 155Z',red)+c(165,155,9,yellow),'165px 160px');
+ }
+ function glass(){
+ return shadow+stars()+move('Sway',4,p('M191 127 211 110 264 163Q276 181 246 186Z',accent)+c(161,84,68,yellow)+c(161,84,57,mint)+p('M117 79Q121 57 141 48','none',cream,7)+move('Float',2.8,p('M126 94Q163 57 197 94Q162 129 126 94Z',cream)+c(161,94,15,blue)+c(161,94,7,ink)+c(166,89,3,cream,'none')));
+ }
+ const rules=[[/oldest friend|give .* a ring|phone call|^call /i,telephone],[/\btrain\b|railway/i,train],[/cross a border/i,globe],[/poem|poetry|journal|diary/i,poem],[/under the stars|ancient path|head for the hills|camping|mountain/i,camp],[/coffee|café|cup of tea/i,coffee],[/letter|postcard/i,letter],[/flower|bouquet/i,bouquet],[/concert|vinyl|record shop|album/i,culture],[/\bmap\b/i,map],[/paint|portrait|sketch/i,palette]];
+ const draw=rules.find(([re])=>re.test(title))?.[1]||[letter,palette,nature,culture,map,balloon,bouquet,glass][categoryIndex]||glass;
+ return '<svg class="art" width="100%" viewBox="0 0 340 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="'+ink+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><style>'+
+ '@keyframes lalFloat{50%{transform:translateY(-6px)}}@keyframes lalSpin{to{transform:rotate(360deg)}}@keyframes lalSlide{to{transform:translateX(-40px)}}@keyframes lalFlap{50%{transform:scaleX(.65)}}@keyframes lalPulse{50%{transform:scale(1.13)}}@keyframes lalSpark{0%,100%{transform:scale(.6) rotate(-10deg);opacity:.5}50%{transform:scale(1.1) rotate(10deg)}}@keyframes lalSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}@keyframes lalChug{50%{transform:translateY(-2px)}}@keyframes lalSteam{0%{opacity:0;transform:scale(.4)}20%{opacity:.95}100%{opacity:0;transform:translate(-85px,-42px) scale(2)}}@keyframes lalRise{0%{opacity:0;transform:translateY(9px)}45%{opacity:1}100%{opacity:0;transform:translateY(-17px)}}'+
+ '@keyframes lalWrite{25%{transform:translate(12px,-5px) rotate(-4deg)}50%{transform:translate(20px,3px) rotate(3deg)}75%{transform:translate(30px,-3px) rotate(-2deg)}90%{transform:translate(4px,-12px)}}@keyframes lalRing{0%,5%,24%,30%,48%,100%{transform:none}8%,15%,32%,39%{transform:translateY(-6px) rotate(-5deg)}11%,18%,35%,42%{transform:translateY(-6px) rotate(5deg)}}@keyframes lalShake{0%,5%,24%,30%,48%,100%{transform:none}8%,15%,32%,39%{transform:translateX(-1.6px)}11%,18%,35%,42%{transform:translateX(1.6px)}}@keyframes lalMarks{0%,4%,25%,29%,49%,100%{opacity:0}8%,19%,33%,44%{opacity:1}}.reduced .lalMotion{animation:none!important}@media(prefers-reduced-motion:reduce){.lalMotion{animation:none!important}}</style>'+draw()+'</svg>';
+};
+})();
+</script><script>const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),menu=$('aside'),burger=$('#burger')
+const cats=['Connection','Creativity','Nature','Culture','Discovery','Courage','Kindness','Curiosity'],rates=['Weekly','Monthly','Grand'],costs=['Free','£','££','£££'],names=['Home','Adventures','Journal','You'],labels=['This week','This month','Grand adventure 01','Grand adventure 02']
+const all=[weekly,monthly,grand].flatMap((set,r)=>set.flatMap((rows,c)=>rows.map((line,i)=>{
+let [t,d,h,k]=line.split('|').map(v=>v.trim());return {id:r+'-'+c+'-'+i,t,d,h:h+(r?'':' min'),k:+k,r,c}
+}))),by=Object.fromEntries(all.map(a=>[a.id,a]))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const key='liveLittleClub1',dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+let state={first:dateKey(new Date()),slots:{},fav:[],prefs:[],entries:[],plans:{},motion:matchMedia('(prefers-reduced-motion: reduce)').matches},timer
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
+function notify(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2500)}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{notify('Storage unavailable. Export a backup before leaving.')}}
+function periods(d){
+let y=d.getFullYear(),m=d.getMonth(),week=Math.min(51,Math.floor((Date.UTC(y,m,d.getDate())-Date.UTC(y,0,1))/604800000))
+return [y+'w'+week,y+'m'+m,y+'g0',y+'g1']}
+let slots=[],page=0,current,slot=-1,filters=['','','','',''],tab=0,limit=24,scroll=0
+function choose(i,used=[]){
+let options=all.filter(a=>a.r===Math.min(i,2)&&!used.includes(a.id))
+let available=options.filter(a=>!state.entries.some(e=>e.id===a.id))
+if(available.length)options=available
+let pref=options.filter(a=>state.prefs.includes(a.c))
+if(pref.length&&Math.random()<.8)options=pref
+return options[Math.floor(Math.random()*options.length)].id}
+function schedule(){
+slots=periods(new Date())
+slots.forEach((s,i)=>{
+if(!state.slots[s]){
+let starter=all.find(a=>[ /call your oldest friend/i,/take the slow train/i,/cross a border/i,/walk an ancient path/i ][i].test(a.t))
+state.slots[s]=!Object.keys(state.slots).some(k=>k.slice(4,5)===s[4]&&(!s.includes('g')||k.endsWith(s.slice(-2))))&&starter?starter.id:choose(i,Object.values(state.slots).slice(-66))
+}})
+save()}
+const get=i=>by[state.slots[slots[i]]],done=a=>state.entries.find(e=>e.id===a.id)
+const paths=['M3 11 12 3 21 11V21H15V13H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 7l-3 7-7 3 3-7Z','M5 3H20V21H5Q2 21 3 18V5Q3 3 5 3M5 17H20M8 3V17M12 7H17M12 11H15','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-8 8-8t8 8','M3 12h17m-7-7 7 7-7 7','M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3q3 0 5-4m3-5q2-3 4-3h3m-4-4 4 4-4 4']
+const icon=i=>'<svg class="icon" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'
+const bg=a=>/cross a border/i.test(a.t)?'background:#2848ae;color:#fff4d9':'background:'+(/slow train|terrible poem/i.test(a.t)?'#f6d65c':/coffee/i.test(a.t)?'#bad6c0':['#f5bfc9','#ffce94','#b5d2c2','#c9c5ed','#f6d65c','#f7a887','#f4c4ca','#abd9e0'][a.c])
+const image=a=>art(a.t,a.c),meta=a=>a.h+' · '+costs[a.k],openBtn=(a,i=-1)=>'onclick="detail(\''+a.id+'\','+i+')"'
+const btn=(t,fn)=>'<button class="btn" onclick="'+fn+'">'+t+icon(4)+'</button>',swapBtn=i=>'<button class="square" aria-label="Swap adventure" onclick="swap('+i+')">'+icon(5)+'</button>'
+function toggle(on=menu.hidden){menu.hidden=!on;main.inert=nav.inert=on;burger.setAttribute('aria-expanded',on);if(on)window.scrollTo(0,0)}
+menu.innerHTML='<div class="k">The little menu</div>'+['Home','Adventures','My journal','Preferences'].map((n,i)=>'<button onclick="go('+i+')">'+n+' ↗</button>').join('')+'<p class="quote red">There’s a whole world out there.<br>Go and have a look.</p>'
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
+burger.onclick=()=>toggle()
+function show(html){main.innerHTML=html;window.scrollTo(0,0);if(!state.motion)main.animate([{opacity:.3,transform:'translateY(12px)'},{}],{duration:280})}
+function go(i,restore=false){
+toggle(false);schedule();page=i;current=null;document.body.classList.toggle('reduced',state.motion)
+nav.innerHTML=names.map((n,j)=>'<button class="'+(i===j?'active':'')+'" onclick="go('+j+')">'+icon(j)+n+'</button>').join('')
+if(i===0)home();if(i===1)library();if(i===2)journal();if(i===3)profile()
+if(restore)window.scrollTo(0,scroll)}
+function hero(){let a=get(0)
+return `<article class="card hero" style="${bg(a)}"><div class="flex"><span class="pill">${done(a)?'✓ Done':'This week'}</span><small>${meta(a)}</small></div><div ${openBtn(a,0)} style="cursor:pointer">${image(a)}<h1>${a.t}</h1><p>${/call your oldest/i.test(a.t)?'You know the one. The one you keep meaning to call.':a.d}</p></div><div class="flex">${btn(done(a)?'Read your memory':"I’m in!","detail('"+a.id+"',0)")}${swapBtn(0)}</div></article>`}
+function mini(i){let a=get(i);return `<button class="card mini" ${openBtn(a,i)} style="${bg(a)}"><small>${done(a)?'✓ Done':i===1?'This month':'The big one'}</small>${image(a)}<h3>${a.t}</h3><div class="flex">${a.h}${icon(4)}</div></button>`}
+function home(){let i=done(get(2))&&!done(get(3))?3:2
+show(`<div class="k">Your little adventure</div><div class="home">${hero()}<section><div class="bar"><h2>Think a little bigger.</h2><button class="link" onclick="tab=0;go(1)">See all</button></div><div class="grid">${mini(1)+mini(i)}</div><p class="quote">When was the last time<br>you did something for the first time?</p></section></div>`)}
+async function swap(i){
+let el=$('.detail')||$('.hero');if(el.inert)return;el.inert=true
+if(!state.motion)await el.animate([{transform:'none'},{transform:'translateX(-110%) rotate(-12deg)',opacity:0}],{duration:280}).finished
+if(!el.isConnected)return
+state.slots[slots[i]]=choose(i,slots.map(k=>state.slots[k]));save()
+if(current){detail(get(i).id,i);$('.detail').classList.add('deal')}else{el.outerHTML=hero();$('.hero').classList.add('deal')}}
+function row(a,i=-1){return `<button class="row" ${openBtn(a,i)}><div class="thumb" style="${bg(a)}">${image(a)}</div><div><small>${done(a)?'✓ ':''}${i<0?cats[a.c]:labels[i]}</small><h3>${a.t}</h3>${meta(a)}${state.plans[a.id]?' · '+state.plans[a.id]:''}</div>${icon(4)}</button>`}
+const opts=(i,label,arr)=>`<select aria-label="${label}" onchange="filter(${i},this.value)"><option value="">${label}</option>${arr.map((v,j)=>'<option value="'+j+'" '+(filters[i]===String(j)?'selected':'')+'>'+v+'</option>').join('')}</select>`
+function library(){
+show(`<div class="k">Your adventure club</div><h1>Good things to get up to.</h1><p>${all.length} ideas for a more interesting life.</p>${['Your year','All ideas','Saved','Planned'].map((t,j)=>'<button class="chip '+(tab===j?'on':'')+'" onclick="tab='+j+';filters.fill(\'\');limit=24;library()">'+t+'</button>').join('')}${tab?'<div class="filters"><input type="search" aria-label="Search" placeholder="Search adventures…" oninput="filter(0,this.value)" value="'+esc(filters[0])+'">'+opts(1,'All categories',cats)+opts(2,'All frequencies',rates)+opts(3,'Any cost',costs)+opts(4,'Any duration',['Up to 15 min','Up to 30 min','Up to an hour','Monthly outings','Multi-day'])+'</div>':''}<div id="results"></div>`);resultsList()}
+function filter(i,v){filters[i]=v;limit=24;resultsList()}
+function resultsList(){
+let el=$('#results');if(!tab){el.innerHTML='<div class="catalog">'+slots.map((_,i)=>row(get(i),i)).join('')+'</div><div class="banner yellow"><h2>66 adventures a year.</h2><p>52 weekly invitations, 12 monthly outings and two grand adventures. Both big trips are yours to plan from January.</p></div>';return}
+let [q,c,r,k,h]=filters,items=all.filter(a=>(tab===1||tab===2&&state.fav.includes(a.id)||tab===3&&state.plans[a.id])&&[a.t,a.d,cats[a.c]].join(' ').toLowerCase().includes(q.trim().toLowerCase())&&(!c||a.c==c)&&(!r||a.r==r)&&(!k||a.k==k)&&(!h||(h<3?!a.r&&parseInt(a.h)<=[15,30,60][h]:a.r==h-2)))
+if(tab===3)items.sort((a,b)=>state.plans[a.id].localeCompare(state.plans[b.id]))
+el.innerHTML='<p>'+items.length+' adventures</p><div class="catalog">'+items.slice(0,limit).map(a=>row(a)).join('')+'</div>'+(items.length>limit?'<p><button class="chip" onclick="limit+=24;resultsList()">Show more ↓</button></p>':items.length?'':'<p>Open an adventure to save it or choose a date.</p><button class="link" onclick="tab=1;filters.fill(\'\');library()">Browse all ideas</button>')}
+const back='<button class="back" onclick="go(page,true)">← Back</button>'
+function detail(id,i=-1){
+if(!current)scroll=window.scrollY
+let a=current=by[id];slot=i
+let e=done(a),fav=state.fav.includes(id)
+let tip=[ 'Ask what they remember that you’ve forgotten.', 'Sign and date it, even if it makes you laugh.', 'Stay still for five minutes. What changes?', 'Find one detail you’d love to tell someone about.', 'Bring home a postcard or sketch a tiny map.', 'Write down how you felt just before you began.', 'Leave the recipient free to enjoy it in their own way.', 'Follow up the first question with one more.'][a.c]
+if(/oldest friend/i.test(a.t))tip='Dig out an old photograph of the two of you and send it afterwards.'
+show(back+`<article class="detail"><div class="pic" style="${bg(a)}">${image(a)}</div><section><small class="red">${i<0?rates[a.r]:labels[i]} · ${cats[a.c]}</small><h1>${a.t}</h1><div class="flex"><small>${meta(a)}</small><button class="chip" onclick="favourite(this)">${fav?'♥ Saved':'♡ Save'}</button></div><p>${a.d}</p>${e?'<div class="tip memory"><small>✓ '+esc(e.date)+'</small>'+esc(e.note||'Adventure completed.')+'</div>':'<div class="tip"><small>A little extra</small>'+tip+'</div>'}
+<div class="flex">${btn(e?'Edit memory':'I did it!','record()')}${i>=0?swapBtn(i):''}</div>
+${e?'':`<div class="stack"><label>Plan a date<input type="date" value="${state.plans[id]||''}" onchange="plan(this.value)"></label><button class="link" id="cal" onclick="calendarFile()" ${state.plans[id]?'':'hidden'}>Download calendar event</button></div>`}
+${i<0&&!e?slots.map((s,j)=>Math.min(j,2)===a.r&&get(j)!==a?'<button class="chip" onclick="assign('+j+')">Choose for '+labels[j].toLowerCase()+'</button>':'').join(''):''}</section></article>`)}
+function assign(i){let j=slots.findIndex(s=>state.slots[s]===current.id);if(j>=0)state.slots[slots[j]]=get(i).id
+state.slots[slots[i]]=current.id;save();detail(current.id,i);notify('Adventure chosen')}
+function favourite(b){let id=current.id,on=!state.fav.includes(id);if(on)state.fav.push(id);else state.fav=state.fav.filter(x=>x!==id);save();b.textContent=on?'♥ Saved':'♡ Save'}
+function plan(v){if(v)state.plans[current.id]=v;else delete state.plans[current.id];$('#cal').hidden=!v;save();notify(v?'Added to Planned':'Date cleared')}
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function calendarFile(){
+let d=state.plans[current.id].replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+download('Live-a-Little.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Live a Little//EN','BEGIN:VEVENT','UID:'+current.id+'-'+d+'@livealittle','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+current.t.replace(/[,;]/g,'\\$&'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar')}
+function confetti(){if(state.motion)return;for(let i=0;i<45;i++){let p=document.createElement('div');p.style.cssText='position:fixed;left:50%;top:32%;width:8px;height:12px;pointer-events:none;z-index:10;background:'+['#e84e32','#2848ae','#f5bfc9','#f6d65c','#679375'][i%5];document.body.append(p);p.animate([{transform:'scale(0)'},{transform:'translate('+(Math.random()*470-235)+'px,'+(Math.random()*370-160)+'px) rotate(540deg)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>p.remove()}}
+function record(){
+let e=done(current)
+show(`<div class="narrow"><button class="back" onclick="detail(current.id,slot)">← Back</button><div class="k">${current.t}</div><h1>${e?'Your memory.':'You lived a little.'}</h1><p>What would you like to remember about it?</p><form class="stack" onsubmit="finish(event)"><input aria-label="Date completed" type="date" required max="${dateKey(new Date())}" value="${e?.date||dateKey(new Date())}" id="when"><textarea id="note" aria-label="Memory" placeholder="I’ll never forget…">${esc(e?.note||'')}</textarea><button class="btn">${e?'Save changes':'Collect my stamp'} ${icon(4)}</button></form>${e?'<button class="link" onclick="removeEntry()">Delete entry</button>':''}</div>`)}
+function removeEntry(){if(confirm('Delete this memory from your journal?')){state.entries=state.entries.filter(e=>e.id!==current.id);save();go(2)}}
+function finish(event){event.preventDefault();let fresh=!done(current)
+state.entries=state.entries.filter(e=>e.id!==current.id);state.entries.unshift({id:current.id,date:$('#when').value,note:$('#note').value.trim()});delete state.plans[current.id];save();go(2);if(fresh){$('.stamp').classList.add('fresh');confetti()}}
+function journal(){
+show(`<div class="narrow"><div class="k">The good bits</div><h1>Life, lately.</h1><div class="banner center" style="background:#2848ae;color:white;border-color:#202a24"><small>Adventures collected</small><div style="font:bold 72px Georgia">${String(state.entries.length).padStart(2,'0')}</div>Here’s to the things you did.</div>${state.entries.map(e=>{let a=by[e.id];return `<button class="row" ${openBtn(a)}><div class="stamp center"><small>Lived a little</small>${image(a)}</div><div style="min-width:0"><small>${esc(e.date)}</small><h3>${a.t}</h3><div class="memory">${esc(e.note)}</div></div></button>`}).join('')||'<h2>Let’s make a memory.</h2><p>Finish your first adventure to collect an illustrated stamp.</p>'+btn('Find an adventure','go(0)')}</div>`)}
+function profile(){
+show(`<div class="narrow"><div class="k">Make it yours</div><h1>What makes you tick?</h1><p>Pick interests to favour in new suggestions and swaps.</p>${cats.map((c,i)=>'<button class="chip '+(state.prefs.includes(i)?'on':'')+'" onclick="pref('+i+',this)">'+c+'</button>').join('')}<div class="banner yellow"><h2>The little manifesto.</h2><p>Be curious. Say yes occasionally. Get a little lost. Make something badly. Call people you love. Come home with stories.</p></div><button class="chip ${state.motion?'on':''}" onclick="state.motion=!state.motion;save();go(3)">${state.motion?'✓ ':''}Reduce motion</button><div class="stack"><h2>Your memories</h2>Saved in this browser on this device. Export a backup before clearing site data or moving devices.${btn('Export a backup',"download('Live-a-Little.json',JSON.stringify(state),'application/json')")}<label>Restore from a backup<input type="file" accept=".json" onchange="restore(this.files[0])"></label></div></div>`)}
+function pref(i,b){if(state.prefs.includes(i))state.prefs=state.prefs.filter(v=>v!==i);else state.prefs.push(i);b.classList.toggle('on');save()}
+async function restore(file){if(!file)return
+try{let s=JSON.parse(await file.text()),valid=id=>typeof id==='string'&&Object.hasOwn(by,id),date=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)
+if(!s.entries.every(e=>valid(e.id)&&date(e.date)&&typeof e.note==='string')||!s.fav.every(valid)||!s.prefs.every(i=>Number.isInteger(i)&&cats[i])||!Object.values(s.slots).every(valid)||!Object.entries(s.plans).every(([k,v])=>valid(k)&&date(v))||typeof s.motion!=='boolean'||Array.isArray(s.slots)||Array.isArray(s.plans))throw Error()
+if(confirm('Replace your current journal and settings with this backup?')){state=s;save();go(2)}}catch{notify('Please choose a valid Live a Little backup.')}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!current&&page===0&&slots.join()!=periods(new Date()).join())go(0)})
+go(0)
+</script>
+</body></html>
