@@ -6,6 +6,12 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,9vw,44px);line-height:1;letter-spaci
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}@keyframes deal{from{transform:translateX(110%) rotate(16deg)}80%{transform:rotate(-2deg)}}@keyframes stamp{from{opacity:0;transform:scale(3) rotate(15deg)}75%{transform:scale(.9) rotate(-12deg)}}main{animation:enter .35s}.deal{animation:deal .45s}.fresh{animation:stamp .6s both}.reduced *{animation:none!important;transition:none!important}
 @media(min-width:760px){#app{padding-inline:40px}.home,.detail{display:grid;grid-template-columns:1fr 1fr;gap:32px}.home .bar{margin-top:0}.home .quote{margin-top:52px}.detail .pic{align-self:start}.filters{grid-template-columns:repeat(4,1fr)}.filters input{grid-column:span 4}.catalog{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.hero{padding:23px}.home{margin-top:14px}header{height:112px}aside{top:112px}.logo{font-size:39px}}
 @media(max-width:759px){#app{max-width:500px;padding-inline:5%}nav{max-width:500px}}
+@keyframes lift{50%{transform:translateY(-7px)}}@keyframes swing{50%{transform:rotate(-12deg)}}.bob{animation:lift 3s ease-in-out infinite}.sway,.spark{transform-box:fill-box;transform-origin:center;animation:swing 3.2s ease-in-out infinite}.spark{animation:lift 2.5s infinite}.letter{position:relative;width:79%;aspect-ratio:1.55;margin:14% auto 12%;background:var(--mail);border:2px solid #202a24;box-shadow:0 6px #202a24;transform:rotate(-6deg);color:#202a24;isolation:isolate;border-radius:6px;animation:drift 5s ease-in-out infinite}.letter:before,.letter:after{content:'';position:absolute;inset:0;background:#202a24;clip-path:polygon(0 100%,50% 34%,100% 100%,98% 100%,50% 36%,2% 100%)}.letter:after{background:linear-gradient(145deg,#fff3,transparent);clip-path:polygon(0 100%,50% 36%,100% 100%)}.letter i{position:absolute;inset:0;background:#202a24;clip-path:polygon(0 0,100% 0,100% 5%,50% 68%,0 5%);transform-origin:top;z-index:3}.letter i:after{content:'';position:absolute;inset:0;background:linear-gradient(#fff4,#fff1),var(--mail);clip-path:polygon(0 0,100% 0,100% 3%,50% 65%,0 3%)}.letter strong{position:absolute;left:40%;top:43%;width:20%;aspect-ratio:1;display:grid;place-items:center;border:2px solid #922c21;border-radius:50%;background:#df482e;box-shadow:0 3px #8d291b,inset 0 0 0 3px #fb7854;z-index:4;font:italic bold clamp(16px,5vw,36px) Georgia;color:#ffe9bb}.letter em{position:absolute;inset:4% 5%;background:#fff7e2;border:2px solid;border-radius:4px;display:grid;place-items:start center;padding:8% 0;font:bold italic 22px Georgia;opacity:0}.opening strong{animation:breakseal .36s forwards}.opening i{animation:flap .55s .23s forwards}.opening em{animation:unfold .55s .53s forwards}.opening{animation:none}
+@keyframes drift{50%{transform:rotate(-3deg) translateY(-5px)}}@keyframes breakseal{to{opacity:0;transform:scale(1.7) rotate(60deg)}}@keyframes flap{to{transform:perspective(500px) rotateX(176deg)}}@keyframes unfold{to{transform:translateY(-43%) rotate(5deg);opacity:1}}
+.post{display:block;width:100%;margin-bottom:20px}.post .btn{margin-top:20px}.mini .letter{width:91%;margin:23% auto}.mini .letter strong{font-size:15px}.mini{min-height:215px}.mini .flex{margin-top:auto}.post h1{font-size:clamp(34px,8vw,42px)}.card .pill{font-size:9px}.art{max-height:300px}fieldset{border:0;padding:0;margin:20px 0}legend,label{display:block;font-weight:bold;margin:10px 0}select{font:inherit;padding:12px;border:1px solid;border-radius:10px;width:100%;background:#fffdf6}input[type=checkbox]{width:auto;margin:0 9px 0 0;accent-color:#204335}label input,label select{margin-top:5px;font-weight:400}.check{display:inline-block;margin:4px 8px 4px 0;font-size:14px}.scrap{margin:24px 0;padding:19px;border:1px solid #c8c0ab;background:#fffdf5;box-shadow:1px 5px 0 #e2dccb}.scrap .stamp{width:105px;height:105px}.shots{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.shots img{width:100%;max-height:420px;object-fit:contain;display:block;border:6px solid white;box-shadow:0 2px 6px #0002;transform:rotate(-1deg)}.shots figure{margin:0;flex:1;min-width:120px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats div{padding:16px 6px}.stats strong{display:block;font:bold 48px Georgia}.stats div:nth-child(even){animation-delay:.2s}.reel{min-height:390px;padding:24px;display:grid;align-content:center;gap:16px;border-radius:18px;border:1.5px solid var(--ink)}.reel img{max-height:300px;max-width:100%;margin:auto}.reel .art{max-height:210px}.reel h2{font-size:32px}.reel>*{animation:enter .6s both}.reel>*:nth-child(2){animation-delay:.15s}.reel>*:nth-child(3){animation-delay:.35s}
+@media print{header,nav,aside,.noPrint,#toast,button{display:none!important}.scrap{break-inside:avoid}*{animation:none!important}body,#app{background:white}}
+.post .letter{max-width:330px}.post .btn{font-size:16px}.post .letter em{font-size:clamp(16px,4vw,25px)}.card .letter{pointer-events:none}.chip:disabled{opacity:.5;cursor:default}.home section{min-width:0}.post .letter{margin-block:14%}.menu{overflow:auto}#app>aside{min-height:calc(100vh - 94px)}.scrap h2{overflow-wrap:anywhere}
+@media(min-width:760px){.post .letter strong{font-size:32px}.mini .letter strong{font-size:15px}}
 </style>
 <body><div id="app">
 <header><button class="logo" onclick="go(0)">Live a<i>Little.</i></button><button id="burger" aria-label="Menu" aria-expanded="false" onclick="toggle()"><b></b><b></b></button></header>
@@ -412,7 +418,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,9vw,44px);line-height:1;letter-spaci
     "Start a cabinet of questions.|Write down ten things you have always wondered. Find a reliable answer to the oddest one.|25|0"
   ]
 ];
-</script><script>window.monthly = [
+</script>
+<script>window.monthly = [
   [
     "Feed six people.|Invite six people to supper, including two who have never met. Cook one enormous dish and let everyone help themselves. Ask everyone to bring a song that reminds them of being seventeen.|One evening|2",
     "Return to your starting line.|Meet someone you grew up with at the gates of your old school. Walk the long way home and see who remembers the most names.|Half a day|1",
@@ -576,7 +583,8 @@ window.grand = [
     "Trace one object across a century.|Pick an everyday object that existed a hundred years ago. Spend a long weekend tracing its design through catalogues, museum collections and antique shops. Make an illustrated timeline.|3 days|1"
   ]
 ];
-</script><script>;(() => {
+</script>
+<script>;(() => {
 let serial=0;
 window.art=(title,categoryIndex)=>{
  const id='lal'+(++serial), ink='#202a24',red='#ed5032',cream='#fff5da',blue='#2949b5',pink='#f9b9cd',yellow='#ffda52',green='#36825c',mint='#b3d5bb';
@@ -650,109 +658,383 @@ window.art=(title,categoryIndex)=>{
  '@keyframes lalWrite{25%{transform:translate(12px,-5px) rotate(-4deg)}50%{transform:translate(20px,3px) rotate(3deg)}75%{transform:translate(30px,-3px) rotate(-2deg)}90%{transform:translate(4px,-12px)}}@keyframes lalRing{0%,5%,24%,30%,48%,100%{transform:none}8%,15%,32%,39%{transform:translateY(-6px) rotate(-5deg)}11%,18%,35%,42%{transform:translateY(-6px) rotate(5deg)}}@keyframes lalShake{0%,5%,24%,30%,48%,100%{transform:none}8%,15%,32%,39%{transform:translateX(-1.6px)}11%,18%,35%,42%{transform:translateX(1.6px)}}@keyframes lalMarks{0%,4%,25%,29%,49%,100%{opacity:0}8%,19%,33%,44%{opacity:1}}.reduced .lalMotion{animation:none!important}@media(prefers-reduced-motion:reduce){.lalMotion{animation:none!important}}</style>'+draw()+'</svg>';
 };
 })();
-</script><script>const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),menu=$('aside'),burger=$('#burger')
-const cats=['Connection','Creativity','Nature','Culture','Discovery','Courage','Kindness','Curiosity'],rates=['Weekly','Monthly','Grand'],costs=['Free','£','££','£££'],names=['Home','Adventures','Journal','You'],labels=['This week','This month','Grand adventure 01','Grand adventure 02']
+</script>
+<script>const motifs=`
+phone.clock letter.heart egg.cup map.hand radio.people phone.tree coin.heart pot.book smile.shoe egg.clock eye.glass book.people
+cookie.scale letter.map cup.tool chat.people book.arrow photo.question mirror.people shoe.house mic.map clock.ribbon glass.dice people.star
+map.pen disc.heart chair.star cup.calendar sun.window clock.plate mic.bag letter.calendar photo.arrow headphones.arrow phone.people disc.pot
+list.bucket clock.moon dice.letter chair.road shoe.arrow plate.arrow question.people house.photo tape.pen cake.book bag.people camera.arrow
+pen.paper palette.heart box.glass movie.moon flag.house ghost.pen hand.pen tower.box kettle.note carrot.star bottle.camera mask.paper
+bag.letter chair.plate pen.road eye.pen potato.palette book.pen movie.shoe paper.bird drop.hill shield.tree news.pen book.scissors
+smile.eye scissors.moon pot.heart palette.abc moon.palette house.box tower.stone coin.pen moon.letter movie.note camera.palette pencil.moon
+book.palette hand.moon mirror.palette mask.pen sound.book tile.palette star.pen bread.palette tower.pen sock.pen chat.paper pear.plate
+sun.moon bird.note tree.heart wave.shoe cloud.bag window.cloud tree.glass bee.flower leaf.palette moon.hill drop.boot bird.sun
+leaf.window leaf.paper tree.clock flower.tower snail.glass star.eye bird.house moon.eye fox.house tree.palette wave.ear seed.bag
+flag.wind flower.wall tree.eye tree.calendar sun.clock leaf.calendar butterfly.list bird.train frog.wave web.glass pine.eye rainbow.window
+rain.eye leaf.glass leaf.tile clock.leaf stone.eye tree.compass owl.ear camera.moon leaf.eye hill.flag flower.sun hill.clock
+mask.bow frame.eye pen.egg statue.hand movie.flag disc.arrow tower.plate mask.news note.heart book.note ghost.map piano.sun
+shoe.note movie.star book.globe window.palette chair.mask shoe.eye box.house radio.mask plate.map baton.note paper.hand book.heart
+disc.bag frame.ribbon pen.mask thread.tile ticket.sun frame.box book.tile note.cake horn.ear mask.calendar bag.tool movie.house
+shield.book note.tree mask.book eye.tower frame.house book.thread tool.eye book.star piano.eye stone.pen mic.tree coin.palette
+cup.heart mug.clock abc.map bus.arrow bridge.shoe sign.ghost tower.clock camera.house book.glass wall.leaf map.shoe nose.flower
+sign.glass letter.house horn.house train.sign road.tree tower.arrow basket.map train.shoe bag.carrot map.clock door.eye plate.shoe
+flower.gate compass.shoe steps.eye fountain.map road.glass sign.paper egg.bag sun.glass road.arrow train.house piano.map wall.palette
+bucket.drop road.clock statue.eye sign.shoe book.tree wave.map gate.bag stone.road movie.ticket bread.star compass.house sun.shoe
+shoe.star question.hand mic.note paper.eye shirt.star heart.arrow chair.people fork.question book.seed heart.chat abc.chat guitar.ticket
+question.smile pen.mic dice.people chair.eye bulb.chat shirt.palette hand.book pencil.people hand.chat letter.star plate.chair note.people
+hand.star book.question radio.note cup.star chat.arrow mask.dice paper.letter people.arrow map.question shirt.thread chat.heart book.chat
+hand.arrow palette.people heart.letter flag.compass star.question ear.abc book.clock dice.bag heart.plate mic.book phone.calendar chat.eye
+flower.heart star.paper kettle.cup letter.bag book.ribbon pot.plate book.hand bag.leaf can.box leaf.scissors heart.pen box.ribbon
+list.hand umbrella.drop dog.shoe flag.star people.chat photo.letter bread.heart tool.hand photo.paper broom.star letter.book chair.egg
+house.heart shirt.heart chair.tool map.heart heart.photo clock.star bag.hand headphones.heart heart.sign thread.heart clock.hand palette.seed
+photo.pen list.star train.hand horn.people letter.egg cup.moon drop.flower abc.camera book.box palette.gift letter.plate soap.plate
+sign.question abc.house plate.eye wand.card drop.arrow knot.hand bread.question bus.clock cloud.map tree.abc drop.cup hand.abc
+bulb.clock shoe.list zipper.eye sun.compass abc.pen globe.book frame.palette moon.list tool.clock piano.tool star.tile egg.map
+bridge.paper hill.map dice.star book.abc clock.question globe.clock cup.note sign.palette pot.clock tower.glass letter.globe clock.list
+flag.glass sound.eye card.dice chat.globe abc.eye compass.pen plate.book star.book drop.map fox.eye ear.chat box.question
+plate.people flag.clock calendar.cup radio.tree pot.arrow movie.tree house.arrow shoe.people egg.people question.house map.people heart.dice
+news.house paper.pot movie.mic frame.door radio.pen flag.tower paper.book mask.box sound.sun palette.hill shirt.scissors abc.tree
+tent.star wave.tower tree.paper fox.glass bird.ear palette.leaf bird.eye tree.house shell.box flower.window cloud.shoe basket.shoe
+ticket.pen frame.plate tent.note statue.star horn.note house.clock plate.pen mug.mask statue.map guitar.people movie.people book.calendar
+train.clock clock.tower bus.sign camera.tower wave.boot sign.map house.glass boat.tower chair.map train.ghost basket.calendar sign.abc
+mask.hand mic.chat guitar.star fork.star note.chair mask.arrow pencil.road hand.question bulb.letter ball.star people.question pen.star
+tool.thread pot.gift broom.road box.truck piano.heart clock.gift book.flower mask.tool thread.shirt camera.clock flag.hand seed.people
+news.tool drop.tower mic.tool road.question fork.eye clock.sun pot.glass bee.sun bread.map tower.abc plane.paper book.dice
+tree.people house.bag clock.people plate.globe
+palette.star pot.hand house.pen movie.door
+hill.shoe flower.compass moon.star fox.clock
+shoe.clock frame.map ticket.hand disc.calendar
+plane.globe compass.map wave.house house.sign
+boat.wind tower.bag mask.star ticket.mask
+hill.hand tool.house mic.clock map.book
+book.bag stone.glass abc.basket box.clock
+`.trim().split(/\s+/)
+const drawings=`
+phone M3 8Q12-2 21 8V11H16V8H8V11H3ZM9 11H15L20 21H4ZM14 16a2 2 0 1 1-4 0 2 2 0 1 1 4 0
+clock M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 5V12L17 14
+letter M2 5H22V19H2ZM2 5L12 14 22 5M2 19L9 12M22 19L15 12
+heart M12 21C-9 7 8-2 12 7C16-2 33 7 12 21Z
+egg M12 2C19 2 29 22 12 22S5 2 12 2ZM16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0
+cup M3 9H18Q18 20 11 20Q3 20 3 9ZM18 10Q25 9 18 15M2 21H21M9 6L8 3M13 6L14 3
+map M2 5L9 2 16 6 22 3V19L16 22 9 18 2 21ZM9 2V18M16 6V22
+hand M6 18L2 12Q2 9 7 13V5Q8 2 10 5V10 3Q12 0 13 3V10 5Q15 2 16 5V11 7Q19 5 19 9V16L16 22H9Z
+radio M3 8H21V21H3ZM5 8L18 2M6 12H18M6 16H11M6 18H11M16 16H18V18H16Z
+people M2 21Q2 10 8 12Q14 12 14 21ZM12 7A4 4 0 1 1 4 7A4 4 0 1 1 12 7M14 13Q22 10 22 21H17M15 5Q23 3 19 10H16
+tree M11 22V15Q0 17 5 8Q5 3 10 4Q15-1 18 7Q25 16 13 15V22ZM12 15L8 10M12 15L16 9
+coin M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M15 8Q8 4 11 13L9 17H16M8 12H14
+pot M4 9H20V17Q20 21 16 21H8Q4 21 4 17ZM2 9H22L15 6H9ZM10 5V3H14V5M2 12H4M20 12H22
+book M2 4Q8 2 12 6Q16 2 22 4V20Q16 18 12 22Q8 18 2 20ZM12 6V22M5 9L9 10M15 10L19 9
+smile M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 9V10M16 9V10M7 14Q12 21 17 14
+shoe M3 8L7 5Q11 12 20 13L22 18H2ZM2 16H21M12 10L10 12M15 12L14 14
+eye M1 12Q12-3 23 12Q12 27 1 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0
+glass M16 9A7 7 0 1 1 2 9A7 7 0 1 1 16 9M15 13L22 20 20 22 13 15M6 8L8 6
+cookie M21 12Q9 12 12 2A10 10 0 1 0 21 12ZM7 9V10M13 16V17M6 15H7M18 5H19
+scale M12 3V21M6 21H18M3 6H21M6 6L2 15H10ZM18 6L14 15H22Z
+tool M4 22L2 19 13 9Q11 2 17 2L15 6 18 9 22 6Q22 13 15 12Z
+chat M3 4H21V17H11L5 22V17H3ZM7 9H17M7 12H14
+arrow M2 9H16V5L22 12 16 19V15H2Z
+photo M3 2H21V22H3ZM6 16V6H18V16ZM7 15L11 10 16 15M15 9H16
+question M6 8C5 0 20 0 18 9L13 14V16H10V12L14 8Q14 4 10 8ZM10 19H13V22H10Z
+mirror M19 9A7 7 0 1 1 5 9A7 7 0 1 1 19 9M11 16V22H13V16M9 11L14 6
+house M2 11L12 2 22 11H19V21H5V11ZM10 21V14H14V21
+mic M8 6Q12-2 16 6V12Q12 19 8 12ZM5 10Q5 20 12 18Q19 18 19 10M12 18V22M9 22H15
+ribbon M18 8A6 6 0 1 1 6 8A6 6 0 1 1 18 8M8 13L5 22 12 18 19 22 16 13
+dice M3 3H21V21H3ZM7 7H8V8H7ZM16 16H17V17H16ZM12 12V13M16 7V8M7 16V17
+star M12 2L15 9 22 10 17 15 18 22 12 18 5 22 7 14 2 9 9 9Z
+pen M3 21L5 13 16 2 22 8 11 19ZM5 13L11 19M13 5L19 11M3 21L8 16
+disc M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M5 10L9 5M15 19L19 15
+chair M5 21V14H19V21M5 16H19M6 14L5 3H19L18 14M10 6V11M14 6V11
+calendar M3 5H21V21H3ZM3 10H21M8 2V7M16 2V7M8 15H10M14 15H16
+sun M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4
+window M4 3H20V21H4ZM12 3V21M4 12H20M2 21H22
+plate M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0
+bag M5 8H19L22 21H2ZM8 10Q8-5 16 10
+headphones M3 15Q1 2 12 2Q23 2 21 15M3 12H8V21H3ZM16 12H21V21H16Z
+list M4 3H20V22H4ZM7 7H8M11 7H17M7 12H8M11 12H17M7 17H8M11 17H17
+bucket M3 9H21L18 21H6ZM5 10Q12-5 19 10M4 12H20
+moon M19 18Q5 18 10 2A10 10 0 1 0 19 18Z
+road M10 3H14L22 22H2ZM12 7V10M12 14V19
+tape M2 5H22V19H2ZM6 9H18V13H6ZM6 19L8 16H16L18 19
+cake M3 11H21V21H3ZM3 15Q8 19 12 15Q16 19 21 15M12 11V6M12 6Q8 5 12 1Q16 5 12 6
+camera M2 7H7L9 4H15L17 7H22V20H2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0M5 10H6
+paper M5 2H15L20 7V22H5ZM15 2V8H20M8 12H16M8 16H14
+palette M16 21C8 24-2 16 4 7S25 4 21 12Q12 12 16 21ZM7 10V11M11 6V7M17 7V8M8 16V17
+box M2 8L12 3 22 8V18L12 22 2 18ZM2 8L12 13 22 8M12 13V22M7 6L17 10
+movie M3 8L20 2 21 6 3 12V21H21V11H3ZM8 6L11 9M14 4L17 7
+flag M5 22V3Q10 1 14 4L21 3V14Q16 16 12 13H5Z
+ghost M4 21V9Q4 2 12 2Q20 2 20 9V21L16 18 12 21 8 18ZM9 9V11M15 9V11
+tower M6 22V8H18V22ZM5 8L12 2 19 8ZM9 12H10M14 12H15M11 22V17H13V22
+kettle M6 10H18Q25 21 12 21Q3 21 5 15L1 8 7 12M7 10Q12-4 17 10M18 11Q26 10 20 17
+note M9 17V6L21 3V15Q19 20 15 17Q13 13 21 13M9 17Q1 15 3 20Q8 23 9 17M9 9L21 6
+carrot M3 22Q6 1 15 9Q23 17 3 22ZM15 9L15 2 18 7 22 5 18 11M8 13L11 15
+bottle M10 2H14V8L18 11V22H6V11L10 8ZM6 13H18V18H6Z
+mask M2 5Q12 9 22 5Q22 19 12 22Q2 19 2 5ZM6 10L9 11M15 11L18 10M8 15Q12 19 16 15
+potato M2 15Q3 4 13 3Q24 1 21 14Q20 22 7 21Q2 21 2 15ZM7 13H8M13 8V9M16 16V17
+bird M2 16Q10 15 12 8Q15 2 20 8L23 10 19 11Q16 22 2 16ZM8 14L3 7 12 10M16 8V9
+drop M12 2Q29 22 12 22Q-5 22 12 2ZM8 15L10 18
+hill M1 21L10 3 16 12 19 8 23 21ZM6 11L10 9 12 11 14 9
+shield M3 4L12 2 21 4Q21 18 12 22Q3 18 3 4ZM12 2V22M4 10H20
+news M3 4H21V20H3ZM6 8H18M6 11H11V16H6ZM14 11H18M14 15H18
+scissors M10 15L20 3M4 3L14 15M10 18a4 4 0 1 1-8 0 4 4 0 1 1 8 0M22 18a4 4 0 1 1-8 0 4 4 0 1 1 8 0
+abc M2 19L8 4 14 19ZM5 14H11M16 8Q22 7 21 12V19Q14 20 16 14L21 13
+stone M2 19L5 10 14 5 21 11 22 19ZM5 10L12 12 14 5M12 12L15 19
+pencil M3 21L5 15 17 3 21 7 9 19ZM5 15L9 19M14 6L18 10
+sound M2 10V14M6 6V18M10 3V21M14 8V16M18 5V19M22 10V14
+tile M12 2L22 12 12 22 2 12ZM12 7L17 12 12 17 7 12Z
+bread M5 21V13C-4 5 6 3 12 3S28 5 19 13V21ZM8 9L11 6M13 9L16 6
+sock M10 3H19V16L10 22Q0 23 4 16L10 12ZM10 7H19
+pear M12 6C17 6 16 10 20 15Q22 23 12 22Q1 23 4 15Q6 7 12 6ZM12 6L15 2
+wave M2 17Q9 18 10 10Q12 1 22 7Q12 10 21 17Q17 22 12 18Q6 22 2 17Z
+cloud M6 19Q-2 18 4 10Q7 9 8 10Q10 0 17 6L19 10Q26 16 19 19Z
+bee M8 10Q3 1 10 3L14 9Q18 0 20 7L16 12M3 15Q5 6 16 10Q24 19 9 20ZM9 10L8 19M14 10V19
+flower M12 22V14L6 18M12 5C5-3 5 8 7 8C-1 8 6 17 9 13Q12 21 15 13C22 16 23 6 17 8Q20-1 12 5ZM14 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0
+leaf M4 19Q0 4 21 3Q21 21 4 19ZM2 22L16 8M10 14V9
+boot M4 3H14V13L21 16V21H3ZM4 7H14M3 18H21
+snail M3 19Q17 22 20 15L21 8M19 11L17 7M16 14A6 6 0 1 1 4 14A6 6 0 1 1 16 14M9 16Q6 10 12 13
+fox M2 2L8 7H16L22 2 19 16 12 22 5 16ZM7 12L9 13M15 13L17 12M11 18H13
+ear M5 11Q4 2 12 2Q24 3 15 15Q14 24 8 20M9 10Q9 5 14 8Q16 11 11 14
+seed M12 22V12Q2 13 2 4Q12 4 12 12Q12 3 22 2Q23 12 12 12M6 22H18
+wind M2 9H15Q21 9 19 4Q16 1 14 5M3 13H20M5 17H13Q19 17 16 21H12
+wall M2 5H22V19H2ZM2 10H22M2 15H22M8 5V10M16 5V10M12 10V15M8 15V19
+butterfly M12 11C-2-9 1 18 7 13Q1 27 12 17Q23 27 17 13C23 18 26-9 12 11ZM12 17V8L9 4M12 8L15 4
+train M5 3H19V18H5ZM7 7H17V12H7ZM8 15H9M15 15H16M8 18L4 22M16 18L20 22
+frog M3 10Q1 2 9 6H15Q23 2 21 10Q26 21 12 21Q-2 21 3 10ZM7 9H8M16 9H17M7 15Q12 19 17 15
+web M12 2V22M2 12H22M5 5L19 19M5 19L19 5M12 4L20 12 12 20 4 12ZM12 8L16 12 12 16 8 12Z
+pine M12 2L5 11H8L3 19H21L16 11H19ZM12 19V22
+rainbow M2 18A10 10 0 0 1 22 18H18A6 6 0 0 0 6 18ZM9 18Q12 10 15 18
+rain M6 13Q-1 10 6 7Q10-2 17 6Q25 8 19 13ZM7 16L5 21M13 16L11 21M19 16L17 21
+compass M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M17 7L14 14 7 17 10 10Z
+owl M3 3L9 6H15L21 3V14Q12 29 3 14ZM11 11a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 11a3 3 0 1 1-6 0 3 3 0 1 1 6 0M11 15H13L12 17Z
+bow M2 5L12 10 22 5V19L12 14 2 19ZM10 10H14V14H10Z
+frame M2 4H22V20H2ZM5 7H19V17H5ZM5 17L10 11 15 17
+statue M4 22H20V18L15 14Q23 3 12 2Q5 2 6 8L4 11H7V14H10L5 18ZM5 18H20
+piano M2 5H22V19H2ZM7 5V19M12 5V19M17 5V19M6 5H8V13H6ZM16 5H18V13H16Z
+globe M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 2Q3 12 12 22Q21 12 12 2M2 12H22
+baton M2 21L6 15 22 2 9 18 4 22Z
+thread M5 3H19V6H5ZM7 6V18H17V6M5 18H19V21H5ZM7 12L17 8M7 16L17 12
+ticket M2 6H22V10Q18 12 22 14V18H2V14Q6 12 2 10ZM15 6V9M15 12V13M15 16V18
+horn M3 10H9L21 4V20L9 14H3ZM7 14L9 21H12L10 14
+mug M4 4H17V21H4ZM17 8Q27 8 17 16M8 9V17M12 9V17
+bus M4 3H20V19H4ZM6 7H18V13H6ZM6 19V22M18 19V22M7 16H8M16 16H17
+bridge M2 10H22V18H19Q12 6 5 18H2ZM3 10V4M21 10V4M3 5Q12 14 21 5
+sign M11 22V2H13V22ZM3 5H18L22 8 18 11H3Z
+nose M11 3L6 15Q4 19 10 18Q16 22 19 16L16 13M14 17H16
+basket M2 10H22L19 21H5ZM6 10L11 3M18 10L13 3M8 13V18M12 13V18M16 13V18
+door M5 22V3H19V22ZM8 6H16V12H8ZM15 16H16
+gate M3 22V4M21 22V4M3 9Q12 1 21 9V18H3ZM8 7V18M12 6V18M16 7V18
+steps M2 21V16H7V11H12V6H17V2H22V21Z
+fountain M3 11H21Q12 21 3 11ZM12 11Q9 0 4 7M12 11Q15 0 20 7M12 16V21M8 21H16
+shirt M2 7L8 3Q12 9 16 3L22 7 19 12 17 10V21H7V10L5 12Z
+fork M5 2V9Q9 14 13 9V2M9 2V22M19 22V2Q14 8 16 14H19
+guitar M13 9L20 2 22 4 15 11Q18 16 13 17Q9 26 3 20Q0 14 7 12Q8 7 13 9ZM12 14a2 2 0 1 1-4 0 2 2 0 1 1 4 0
+bulb M9 17Q0 4 12 2Q24 4 15 17ZM9 20H15M11 22H13
+can M5 4Q12 1 19 4V20Q12 23 5 20ZM5 7H19M5 17H19
+umbrella M2 13Q12-7 22 13ZM12 2V19Q10 24 7 19
+dog M6 6Q12 3 18 6L22 15 18 16Q12 26 6 16L2 15ZM7 6L6 16M17 6L18 16M9 11H10M14 11H15M11 15H13
+broom M12 14L20 2M9 11L16 15 12 22 2 17ZM10 16L7 19
+gift M3 10H21V21H3ZM2 6H22V10H2ZM12 6Q1 2 12 6Q20-2 17 6M12 6V21
+soap M3 15Q3 10 8 10H17Q22 10 22 15V18Q22 21 17 21H8Q3 21 3 18ZM10 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M16 4H17
+wand M2 19L16 5 19 8 5 22ZM12 9L15 12M5 2V8M2 5H8M20 14V20M17 17H23
+card M5 2H19V22H5ZM12 7L16 12 12 17 8 12Z
+knot M2 18Q23 2 19 13Q14 22 7 11Q4 2 12 4L22 19
+zipper M7 2V22H17V2ZM7 6H12M12 9H17M7 12H12M10 15H14V20H10Z
+tent M2 21L12 3 22 21ZM8 21L12 11 16 21M10 1L12 3 14 1
+shell M10 21L2 10Q12-5 22 10L14 21ZM12 21V5M7 8L11 21M17 8L13 21
+boat M2 16H22L18 21H6ZM12 2L3 14H12ZM15 6L20 14H15Z
+ball M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M5 5Q14 12 5 19M19 5Q10 12 19 19M2 12H22
+truck M2 5H14V17H2ZM14 9H19L22 14V17H14ZM8 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0
+plane M2 10H9L14 2H17L15 10Q27 12 15 14L17 22H14L9 14H2L4 12Z
+`.trim().split('\n').reduce((o,v)=>{o[v.split(' ')[0]]=v.slice(v.indexOf(' ')+1);return o},{})
+function image(a){
+const n=a.num,[x,y]=motifs[n].split('.'),color=['#e95135','#f5cd44','#83bb91','#92b4ef'][n%4],ink='#202a24'
+if(/^(Call your oldest friend|Take the slow train|Cross a border|Write a terrible poem|Take yourself for coffee|Sleep under the stars|Send a voice postcard|Buy a stranger a bunch of flowers|Give a record both sides|Paint a portrait|Make a map of us|Head for the hills|Make something wonderful|Play the album you met to)/i.test(a.t)&&!/^Head for|^Make something|^Play the album/.test(a.t))return art(a.t,a.c)
+const motif=(name,X,Y,size,fill,rot)=>`<g transform="translate(${X} ${Y}) rotate(${rot}) scale(${size}) translate(-12 -12)"><path d="${drawings[name]}" stroke="${ink}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="${fill}" fill-rule="evenodd"/></g>`
+return `<svg class="art" viewBox="0 0 340 205" aria-hidden="true"><g transform="rotate(${n%2?5:-5} 170 100)"><rect x="61" y="23" width="216" height="160" fill="${ink}" rx="7"/><rect x="58" y="18" width="216" height="160" rx="6" fill="#fff6da" stroke="${ink}" stroke-width="3"/><rect x="61" y="21" width="210" height="154" fill="none" stroke="${ink}" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="3"/><rect x="73" y="33" width="186" height="130" fill="${['#f5c0c6','#ffe5aa','#b7dace','#c9cef5','#ffc3a5'][n%5]}" stroke="${ink}" stroke-width="2"/><circle cx="142" cy="97" r="52" fill="#fff5df"/><g class="bob" style="animation-duration:${2+n%11/6}s">${motif(x,143,98,4.7,color,n%25-12)}</g><g class="sway" style="animation-delay:-${n%7/4}s">${motif(y,219,119,3.2,'#fff8df',12+n%15)}</g><text x="246" y="57" text-anchor="end" font-family="Georgia" font-size="17" font-weight="bold" fill="${ink}">${String(n+1).padStart(3,'0')}</text></g><path class="spark" fill="${ink}" d="M37 50q0 17 16 17-16 0-16 17 0-17-16-17 16 0 16-17M301 114q0 22 18 22-18 0-18 22 0-22-18-22 18 0 18-22"/></svg>`}
+</script>
+<script>const $=s=>document.querySelector(s),main=$('main'),nav=$('nav'),menu=$('aside'),burger=$('#burger')
+const cats=['Connection','Creativity','Nature','Culture','Discovery','Courage','Kindness','Curiosity'],rates=['Weekly','Monthly','Grand'],costs=['Free','£','££','£££'],names=['Today','Postbox','Journal','You'],labels=['This week','This month','Grand adventure 01','Grand adventure 02']
 const all=[weekly,monthly,grand].flatMap((set,r)=>set.flatMap((rows,c)=>rows.map((line,i)=>{
 let [t,d,h,k]=line.split('|').map(v=>v.trim());return {id:r+'-'+c+'-'+i,t,d,h:h+(r?'':' min'),k:+k,r,c}
 }))),by=Object.fromEntries(all.map(a=>[a.id,a]))
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const key='liveLittleClub1',dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
-let state={first:dateKey(new Date()),slots:{},fav:[],prefs:[],entries:[],plans:{},motion:matchMedia('(prefers-reduced-motion: reduce)').matches},timer
-try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
-function notify(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2500)}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{notify('Storage unavailable. Export a backup before leaving.')}}
-function periods(d){
-let y=d.getFullYear(),m=d.getMonth(),week=Math.min(51,Math.floor((Date.UTC(y,m,d.getDate())-Date.UTC(y,0,1))/604800000))
-return [y+'w'+week,y+'m'+m,y+'g0',y+'g1']}
-let slots=[],page=0,current,slot=-1,filters=['','','','',''],tab=0,limit=24,scroll=0
-function choose(i,used=[]){
-let options=all.filter(a=>a.r===Math.min(i,2)&&!used.includes(a.id))
-let available=options.filter(a=>!state.entries.some(e=>e.id===a.id))
-if(available.length)options=available
-let pref=options.filter(a=>state.prefs.includes(a.c))
-if(pref.length&&Math.random()<.8)options=pref
-return options[Math.floor(Math.random()*options.length)].id}
-function schedule(){
-slots=periods(new Date())
-slots.forEach((s,i)=>{
-if(!state.slots[s]){
-let starter=all.find(a=>[ /call your oldest friend/i,/take the slow train/i,/cross a border/i,/walk an ancient path/i ][i].test(a.t))
-state.slots[s]=!Object.keys(state.slots).some(k=>k.slice(4,5)===s[4]&&(!s.includes('g')||k.endsWith(s.slice(-2))))&&starter?starter.id:choose(i,Object.values(state.slots).slice(-66))
-}})
-save()}
-const get=i=>by[state.slots[slots[i]]],done=a=>state.entries.find(e=>e.id===a.id)
+const key='littleMail2',dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 const paths=['M3 11 12 3 21 11V21H15V13H9V21H3Z','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 7l-3 7-7 3 3-7Z','M5 3H20V21H5Q2 21 3 18V5Q3 3 5 3M5 17H20M8 3V17M12 7H17M12 11H15','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-8 8-8t8 8','M3 12h17m-7-7 7 7-7 7','M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3q3 0 5-4m3-5q2-3 4-3h3m-4-4 4 4-4 4']
 const icon=i=>'<svg class="icon" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'
 const bg=a=>/cross a border/i.test(a.t)?'background:#2848ae;color:#fff4d9':'background:'+(/slow train|terrible poem/i.test(a.t)?'#f6d65c':/coffee/i.test(a.t)?'#bad6c0':['#f5bfc9','#ffce94','#b5d2c2','#c9c5ed','#f6d65c','#f7a887','#f4c4ca','#abd9e0'][a.c])
-const image=a=>art(a.t,a.c),meta=a=>a.h+' · '+costs[a.k],openBtn=(a,i=-1)=>'onclick="detail(\''+a.id+'\','+i+')"'
 const btn=(t,fn)=>'<button class="btn" onclick="'+fn+'">'+t+icon(4)+'</button>',swapBtn=i=>'<button class="square" aria-label="Swap adventure" onclick="swap('+i+')">'+icon(5)+'</button>'
 function toggle(on=menu.hidden){menu.hidden=!on;main.inert=nav.inert=on;burger.setAttribute('aria-expanded',on);if(on)window.scrollTo(0,0)}
-menu.innerHTML='<div class="k">The little menu</div>'+['Home','Adventures','My journal','Preferences'].map((n,i)=>'<button onclick="go('+i+')">'+n+' ↗</button>').join('')+'<p class="quote red">There’s a whole world out there.<br>Go and have a look.</p>'
+menu.innerHTML='<div class="k">The little menu</div>'+['Today','Postbox','My journal','Preferences'].map((n,i)=>'<button onclick="go('+i+')">'+n+' ↗</button>').join('')+'<p class="quote red">There’s a whole world out there.<br>Go and have a look.</p>'
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
 burger.onclick=()=>toggle()
 function show(html){main.innerHTML=html;window.scrollTo(0,0);if(!state.motion)main.animate([{opacity:.3,transform:'translateY(12px)'},{}],{duration:280})}
-function go(i,restore=false){
-toggle(false);schedule();page=i;current=null;document.body.classList.toggle('reduced',state.motion)
-nav.innerHTML=names.map((n,j)=>'<button class="'+(i===j?'active':'')+'" onclick="go('+j+')">'+icon(j)+n+'</button>').join('')
-if(i===0)home();if(i===1)library();if(i===2)journal();if(i===3)profile()
-if(restore)window.scrollTo(0,scroll)}
-function hero(){let a=get(0)
-return `<article class="card hero" style="${bg(a)}"><div class="flex"><span class="pill">${done(a)?'✓ Done':'This week'}</span><small>${meta(a)}</small></div><div ${openBtn(a,0)} style="cursor:pointer">${image(a)}<h1>${a.t}</h1><p>${/call your oldest/i.test(a.t)?'You know the one. The one you keep meaning to call.':a.d}</p></div><div class="flex">${btn(done(a)?'Read your memory':"I’m in!","detail('"+a.id+"',0)")}${swapBtn(0)}</div></article>`}
-function mini(i){let a=get(i);return `<button class="card mini" ${openBtn(a,i)} style="${bg(a)}"><small>${done(a)?'✓ Done':i===1?'This month':'The big one'}</small>${image(a)}<h3>${a.t}</h3><div class="flex">${a.h}${icon(4)}</div></button>`}
-function home(){let i=done(get(2))&&!done(get(3))?3:2
-show(`<div class="k">Your little adventure</div><div class="home">${hero()}<section><div class="bar"><h2>Think a little bigger.</h2><button class="link" onclick="tab=0;go(1)">See all</button></div><div class="grid">${mini(1)+mini(i)}</div><p class="quote">When was the last time<br>you did something for the first time?</p></section></div>`)}
-async function swap(i){
-let el=$('.detail')||$('.hero');if(el.inert)return;el.inert=true
-if(!state.motion)await el.animate([{transform:'none'},{transform:'translateX(-110%) rotate(-12deg)',opacity:0}],{duration:280}).finished
-if(!el.isConnected)return
-state.slots[slots[i]]=choose(i,slots.map(k=>state.slots[k]));save()
-if(current){detail(get(i).id,i);$('.detail').classList.add('deal')}else{el.outerHTML=hero();$('.hero').classList.add('deal')}}
-function row(a,i=-1){return `<button class="row" ${openBtn(a,i)}><div class="thumb" style="${bg(a)}">${image(a)}</div><div><small>${done(a)?'✓ ':''}${i<0?cats[a.c]:labels[i]}</small><h3>${a.t}</h3>${meta(a)}${state.plans[a.id]?' · '+state.plans[a.id]:''}</div>${icon(4)}</button>`}
-const opts=(i,label,arr)=>`<select aria-label="${label}" onchange="filter(${i},this.value)"><option value="">${label}</option>${arr.map((v,j)=>'<option value="'+j+'" '+(filters[i]===String(j)?'selected':'')+'>'+v+'</option>').join('')}</select>`
-function library(){
-show(`<div class="k">Your adventure club</div><h1>Good things to get up to.</h1><p>${all.length} ideas for a more interesting life.</p>${['Your year','All ideas','Saved','Planned'].map((t,j)=>'<button class="chip '+(tab===j?'on':'')+'" onclick="tab='+j+';filters.fill(\'\');limit=24;library()">'+t+'</button>').join('')}${tab?'<div class="filters"><input type="search" aria-label="Search" placeholder="Search adventures…" oninput="filter(0,this.value)" value="'+esc(filters[0])+'">'+opts(1,'All categories',cats)+opts(2,'All frequencies',rates)+opts(3,'Any cost',costs)+opts(4,'Any duration',['Up to 15 min','Up to 30 min','Up to an hour','Monthly outings','Multi-day'])+'</div>':''}<div id="results"></div>`);resultsList()}
-function filter(i,v){filters[i]=v;limit=24;resultsList()}
-function resultsList(){
-let el=$('#results');if(!tab){el.innerHTML='<div class="catalog">'+slots.map((_,i)=>row(get(i),i)).join('')+'</div><div class="banner yellow"><h2>66 adventures a year.</h2><p>52 weekly invitations, 12 monthly outings and two grand adventures. Both big trips are yours to plan from January.</p></div>';return}
-let [q,c,r,k,h]=filters,items=all.filter(a=>(tab===1||tab===2&&state.fav.includes(a.id)||tab===3&&state.plans[a.id])&&[a.t,a.d,cats[a.c]].join(' ').toLowerCase().includes(q.trim().toLowerCase())&&(!c||a.c==c)&&(!r||a.r==r)&&(!k||a.k==k)&&(!h||(h<3?!a.r&&parseInt(a.h)<=[15,30,60][h]:a.r==h-2)))
-if(tab===3)items.sort((a,b)=>state.plans[a.id].localeCompare(state.plans[b.id]))
-el.innerHTML='<p>'+items.length+' adventures</p><div class="catalog">'+items.slice(0,limit).map(a=>row(a)).join('')+'</div>'+(items.length>limit?'<p><button class="chip" onclick="limit+=24;resultsList()">Show more ↓</button></p>':items.length?'':'<p>Open an adventure to save it or choose a date.</p><button class="link" onclick="tab=1;filters.fill(\'\');library()">Browse all ideas</button>')}
-const back='<button class="back" onclick="go(page,true)">← Back</button>'
-function detail(id,i=-1){
-if(!current)scroll=window.scrollY
-let a=current=by[id];slot=i
-let e=done(a),fav=state.fav.includes(id)
-let tip=[ 'Ask what they remember that you’ve forgotten.', 'Sign and date it, even if it makes you laugh.', 'Stay still for five minutes. What changes?', 'Find one detail you’d love to tell someone about.', 'Bring home a postcard or sketch a tiny map.', 'Write down how you felt just before you began.', 'Leave the recipient free to enjoy it in their own way.', 'Follow up the first question with one more.'][a.c]
-if(/oldest friend/i.test(a.t))tip='Dig out an old photograph of the two of you and send it afterwards.'
-show(back+`<article class="detail"><div class="pic" style="${bg(a)}">${image(a)}</div><section><small class="red">${i<0?rates[a.r]:labels[i]} · ${cats[a.c]}</small><h1>${a.t}</h1><div class="flex"><small>${meta(a)}</small><button class="chip" onclick="favourite(this)">${fav?'♥ Saved':'♡ Save'}</button></div><p>${a.d}</p>${e?'<div class="tip memory"><small>✓ '+esc(e.date)+'</small>'+esc(e.note||'Adventure completed.')+'</div>':'<div class="tip"><small>A little extra</small>'+tip+'</div>'}
-<div class="flex">${btn(e?'Edit memory':'I did it!','record()')}${i>=0?swapBtn(i):''}</div>
-${e?'':`<div class="stack"><label>Plan a date<input type="date" value="${state.plans[id]||''}" onchange="plan(this.value)"></label><button class="link" id="cal" onclick="calendarFile()" ${state.plans[id]?'':'hidden'}>Download calendar event</button></div>`}
-${i<0&&!e?slots.map((s,j)=>Math.min(j,2)===a.r&&get(j)!==a?'<button class="chip" onclick="assign('+j+')">Choose for '+labels[j].toLowerCase()+'</button>':'').join(''):''}</section></article>`)}
-function assign(i){let j=slots.findIndex(s=>state.slots[s]===current.id);if(j>=0)state.slots[slots[j]]=get(i).id
-state.slots[slots[i]]=current.id;save();detail(current.id,i);notify('Adventure chosen')}
-function favourite(b){let id=current.id,on=!state.fav.includes(id);if(on)state.fav.push(id);else state.fav=state.fav.filter(x=>x!==id);save();b.textContent=on?'♥ Saved':'♡ Save'}
-function plan(v){if(v)state.plans[current.id]=v;else delete state.plans[current.id];$('#cal').hidden=!v;save();notify(v?'Added to Planned':'Date cleared')}
 function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function calendarFile(){
 let d=state.plans[current.id].replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
 download('Live-a-Little.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Live a Little//EN','BEGIN:VEVENT','UID:'+current.id+'-'+d+'@livealittle','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+current.t.replace(/[,;]/g,'\\$&'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar')}
 function confetti(){if(state.motion)return;for(let i=0;i<45;i++){let p=document.createElement('div');p.style.cssText='position:fixed;left:50%;top:32%;width:8px;height:12px;pointer-events:none;z-index:10;background:'+['#e84e32','#2848ae','#f5bfc9','#f6d65c','#679375'][i%5];document.body.append(p);p.animate([{transform:'scale(0)'},{transform:'translate('+(Math.random()*470-235)+'px,'+(Math.random()*370-160)+'px) rotate(540deg)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>p.remove()}}
-function record(){
-let e=done(current)
-show(`<div class="narrow"><button class="back" onclick="detail(current.id,slot)">← Back</button><div class="k">${current.t}</div><h1>${e?'Your memory.':'You lived a little.'}</h1><p>What would you like to remember about it?</p><form class="stack" onsubmit="finish(event)"><input aria-label="Date completed" type="date" required max="${dateKey(new Date())}" value="${e?.date||dateKey(new Date())}" id="when"><textarea id="note" aria-label="Memory" placeholder="I’ll never forget…">${esc(e?.note||'')}</textarea><button class="btn">${e?'Save changes':'Collect my stamp'} ${icon(4)}</button></form>${e?'<button class="link" onclick="removeEntry()">Delete entry</button>':''}</div>`)}
-function removeEntry(){if(confirm('Delete this memory from your journal?')){state.entries=state.entries.filter(e=>e.id!==current.id);save();go(2)}}
-function finish(event){event.preventDefault();let fresh=!done(current)
-state.entries=state.entries.filter(e=>e.id!==current.id);state.entries.unshift({id:current.id,date:$('#when').value,note:$('#note').value.trim()});delete state.plans[current.id];save();go(2);if(fresh){$('.stamp').classList.add('fresh');confetti()}}
-function journal(){
-show(`<div class="narrow"><div class="k">The good bits</div><h1>Life, lately.</h1><div class="banner center" style="background:#2848ae;color:white;border-color:#202a24"><small>Adventures collected</small><div style="font:bold 72px Georgia">${String(state.entries.length).padStart(2,'0')}</div>Here’s to the things you did.</div>${state.entries.map(e=>{let a=by[e.id];return `<button class="row" ${openBtn(a)}><div class="stamp center"><small>Lived a little</small>${image(a)}</div><div style="min-width:0"><small>${esc(e.date)}</small><h3>${a.t}</h3><div class="memory">${esc(e.note)}</div></div></button>`}).join('')||'<h2>Let’s make a memory.</h2><p>Finish your first adventure to collect an illustrated stamp.</p>'+btn('Find an adventure','go(0)')}</div>`)}
+all.forEach((a,i)=>a.num=i)
+const meta=a=>a.h+' · '+costs[a.k],titles=['A little adventure','A day to remember','A grand adventure'],colours=['#f5bfc9','#f6d65c','#2848ae'],budgets=['Free only','Small treats','Days out','Trips away'],access=['Step-free or seated','No sound required','No visual tasks','Stay close to home'],flags=['A first for me','Visited somewhere new','Reconnected with someone','Visited a new country']
+let state={entries:[],mail:{},plans:{},prefs:[],avoid:[],needs:[],budget:3,motion:matchMedia('(prefers-reduced-motion: reduce)').matches},db,current,page=0,active,year=new Date().getFullYear(),toastTimer,queue=Promise.resolve(),shots=[],reelTimer,session=0
+function notify(t){$('#toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',3200)}
+function save(){
+const s=JSON.stringify(state)
+queue=queue.then(()=>new Promise((resolve,reject)=>{
+if(!db){localStorage.setItem(key,s);resolve();return}
+let tx=db.transaction('app','readwrite');tx.objectStore('app').put(s,key);tx.oncomplete=resolve;tx.onabort=reject
+})).catch(()=>notify('Storage unavailable. Export a backup from You.'));return queue}
+async function start(){
+let raw
+try{db=await new Promise((ok,no)=>{const req=indexedDB.open('LittlePost',1);req.onupgradeneeded=()=>req.result.createObjectStore('app');req.onsuccess=()=>ok(req.result);req.onerror=no})
+raw=await new Promise((ok,no)=>{let r=db.transaction('app').objectStore('app').get(key);r.onsuccess=()=>ok(r.result);r.onerror=no})}catch{}
+try{raw=raw||localStorage.getItem(key)||localStorage.getItem('liveLittleClub1');if(raw)importState(JSON.parse(raw))}catch{notify('Could not read previous data.')}
+go(0)}
+function importState(s){
+if(s.mail&&!Object.keys(s.mail).every(k=>/^[012]_\d{4}-\d\d-\d\d$/.test(k)))throw Error()
+if(s.plans&&!Object.entries(s.plans).every(([id,d])=>Object.hasOwn(by,id)&&/^\d{4}-\d\d-\d\d$/.test(d)))throw Error()
+if(!Array.isArray(s.entries)||!s.entries.every(e=>Object.hasOwn(by,e.id)&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&typeof e.note==='string'&&(!e.shots||Array.isArray(e.shots)&&e.shots.every(x=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(x)))))throw Error()
+if(s.mail&&!Object.values(s.mail).every(m=>Object.hasOwn(by,m.id)&&Array.isArray(m.seen)&&Number.isInteger(m.used)))throw Error()
+for(let k of ['prefs','avoid','needs'])if(s[k]&&!Array.isArray(s[k]))throw Error()
+let mail=s.mail||{}
+if(!s.mail)for(let [id,d] of Object.entries(s.plans||{})){let k=by[id].r+'_'+d;if(!mail[k])mail[k]={id,seen:[id],used:0,open:true}}
+state={...state,...s,mail,plans:s.plans||{}}
+delete state.slots;delete state.fav
+}
+function dates(d=new Date()){
+let y=d.getFullYear(),m=d.getMonth(),day=d.getDate()-(d.getDay()+6)%7,half=m<6?0:6
+return [[new Date(y,m,day),new Date(y,m,day+7)],[new Date(y,m,1),new Date(y,m+1,1)],[new Date(y,half,1),new Date(y,half+6,1)]]}
+function box(d=new Date()){return dates(d).map(([start,next],i)=>({i,start,next,key:i+'_'+dateKey(start)}))}
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),limit=i=>i===2?3:2
+function pool(r,seen=[]){
+let avoid=(state.words||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean)
+let restricted=[/\b(walk\w*|hike\w*|stair\w*|danc\w*|climb\w*|stand\w*|hill\w*|trek\w*|cycle\w*|footpath\w*|running)\b/i,/sound|listen|song|hear|radio|music|phone|choir|opera|call |sing |concert|audio|voice/i,/watch|look|photo|draw|see |paint|read|film|colour|sketch|view|print|image|spot /i,/abroad|border|country|flight|overseas|holiday|hotel|travel|overnight/i]
+return all.filter(a=>{
+let t=(a.t+' '+a.d).toLowerCase()
+return a.r===r&&a.k<=state.budget&&!seen.includes(a.id)&&!state.avoid.includes(a.c)&&!avoid.some(w=>t.includes(w))&&!state.needs.some(j=>restricted[j].test(t))&&!(state.pace==='Gentle'&&/climb|hike|marathon|stage|stranger|microphone|expedition/.test(t))})}
+function pick(r,seen){
+let choices=pool(r,seen)
+if(!choices.length)return null
+let used=new Set([...state.entries.map(e=>e.id),...Object.values(state.mail).flatMap(m=>m.seen)])
+let fresh=choices.filter(a=>!used.has(a.id));if(fresh.length)choices=fresh
+function score(a){let t=a.t+' '+a.d
+return (state.prefs.includes(a.c)?5:1)*(state.kids==='Yes'&&/child|family|kid/i.test(t)?3:1)*(state.partner==='With someone'&&/together|pair|date|two of you/i.test(t)?3:1)*(state.partner==='Solo'&&/alone|solo|yourself/i.test(t)?3:1)*(state.pace==='Bold'&&a.c===5?3:1)*(state.place&&/local|town|neighbour/i.test(t)?1.4:1)}
+let n=Math.random()*choices.reduce((s,a)=>s+score(a),0)
+return choices.find(a=>(n-=score(a))<=0)||choices[0]}
+function go(i){
+clearTimeout(reelTimer);session++;toggle(false);page=i;current=null;active=null;document.body.classList.toggle('reduced',!!state.motion)
+nav.innerHTML=names.map((n,j)=>'<button class="'+(i===j?'active':'')+'" onclick="go('+j+')">'+(j===1?'<svg class="icon" viewBox="0 0 24 24"><path d="'+drawings.letter+'"/></svg>':icon(j))+n+'</button>').join('')
+if(i===0)today();if(i===1)postbox();if(i===2)journal();if(i===3)profile()}
+const envelope='<div class="letter"><em>Live a Little.</em><i></i><strong>L</strong></div>'
+function card(b,large){
+let m=state.mail[b.key],a=m?.open&&by[m.id],r=b.i
+return `<button class="card ${large?'post':'mini'}" style="${a?bg(a):'background:'+colours[r]+';color:'+(r===2?'#fff9e8':'#202a24')};--mail:${['#f594aa','#efb638','#7196ef'][r]}" onclick="unseal(this,${r},'${b.key}')"><div class="flex"><small>${['This week','This month',b.start.getMonth()?'July – December':'January – June'][r]}</small>${large?'<span class="pill">'+(m?.done?'Stamped':a?meta(a):'Sealed')+'</span>':''}</div>${a?image(a):envelope}<${large?'h1':'h3'}>${a?a.t:titles[r]+'.'}</${large?'h1':'h3'}><div class="${large?'btn':'flex'}">${m?.done?'Read memory':a?'View adventure':'Break the seal'}${icon(4)}</div></button>`}
+function today(){
+let boxes=box()
+show(`<div class="k">Today · ${fmt(new Date())}</div><div class="home"><section>${card(boxes[0],true)}</section><section><div class="bar"><h2>Think a little bigger.</h2><button class="link" onclick="go(1)">Postbox</button></div><div class="grid">${card(boxes[1])+card(boxes[2])}</div>${!state.setup?'<div class="banner"><h2>Make it yours.</h2><p>Tell us what you love, your budget and anything to avoid.</p><br>'+btn('Personalise my post','go(3)')+'</div>':'<p class="quote">When was the last time you did something for the first time?</p>'}</section></div>${new Date().getMonth()===11&&state.entries.some(e=>+e.date.slice(0,4)===new Date().getFullYear())?btn('Your year in pictures','year=new Date().getFullYear();go(2);review()'):''}`)}
+async function unseal(el,r,k){
+if(box()[r].key!==k)return go(0)
+let m=state.mail[k]
+if(m?.open)return detail(k)
+if(!m){let a=pick(r,[]);if(!a)return notify('No matches. Adjust preferences in You.');m=state.mail[k]={id:a.id,seen:[a.id],used:0}}
+el.disabled=true;el.querySelector('.letter').classList.add('opening');let v=session
+m.open=true;save()
+if(!state.motion)await new Promise(ok=>setTimeout(ok,1050))
+if(session===v&&el.isConnected){if(menu.hidden)detail(k);else{el.disabled=false;el.querySelector('.letter').classList.remove('opening')}}}
+function openPost(i){
+let b=box()[i]
+if(state.mail[b.key]?.open)return detail(b.key)
+show('<div class="narrow"><button class="back" onclick="go(1)">← Postbox</button>'+card(b,true)+'</div>')
+}
+function postbox(){
+let boxes=box(),now=new Date()
+show(`<div class="narrow"><div class="k">The postbox</div><h1>Post for you.</h1><p>Every Monday, the first of each month, and twice a year in January and July.</p>${boxes.map(b=>`<button class="row" onclick="openPost(${b.i})"><div class="thumb center" style="background:${colours[b.i]};color:${b.i===2?'white':'inherit'}">✉</div><div><small>${fmt(b.start)} · ${state.mail[b.key]?.open?'Opened':'Unopened'}</small><h3>${titles[b.i]}</h3></div>${icon(4)}</button>`).join('')}<div class="bar"><h2>On its way</h2></div>${boxes.map(b=>`<div class="row"><div><small>${fmt(b.next)}</small><h3>${titles[b.i]}</h3></div><strong data-time="${+b.next}"></strong></div>`).join('')}<div class="bar"><h2>Opened letters</h2></div>${Object.keys(state.mail).filter(k=>state.mail[k].open).sort((a,b)=>b.slice(2).localeCompare(a.slice(2))).map(k=>{let m=state.mail[k],a=by[m.id];return `<button class="row" onclick="detail('${esc(k)}')"><div class="thumb" style="${bg(a)}">${image(a)}</div><div><small>${esc(k.slice(2))} ${m.done?'✓':esc(state.plans[a.id]||'')}</small><h3>${a.t}</h3></div>${icon(4)}</button>`}).join('')||'<p>Your opened letters will stay here.</p>'}</div>`);tick()}
+function tick(){document.querySelectorAll('[data-time]').forEach(el=>{let n=Math.max(0,Math.ceil((+el.dataset.time-Date.now())/60000));el.textContent=n?Math.floor(n/1440)+'d '+Math.floor(n/60)%24+'h '+n%60+'m':'Arrived'})}
+let lastDay=dateKey(new Date())
+setInterval(()=>{tick();let d=dateKey(new Date());if(d!==lastDay){lastDay=d;if(page<2&&!current)go(page)}},15000)
+function detail(k){
+session++;let m=state.mail[k];if(!m?.open)return go(0)
+active=k;let a=current=by[m.id],left=limit(a.r)-m.used,e=state.entries.find(e=>e.key===k)
+show(`<button class="back" onclick="go(page)">← Back</button><div class="detail"><div class="pic deal" style="${bg(a)}">${image(a)}</div><section><small class="red">${titles[a.r]} · ${cats[a.c]}</small><h1>${a.t}</h1><small>${meta(a)}</small><p>${a.d}</p>${e?scrap(e,false):`<div class="stack">${btn('I did it!','record()')}<label>Plan a date<input type="date" value="${esc(state.plans[a.id]||'')}" onchange="plan(this.value)"></label><button class="link" id="cal" onclick="calendarFile()" ${state.plans[a.id]?'':'hidden'}>Download calendar event</button></div>${box().some(b=>b.key===k)?`<div class="tip"><button class="chip" onclick="swap(false)" ${left?'':'disabled'}>${icon(5)} Swap · ${left} left</button><br><button class="link" onclick="swap(true)">Unsuitable or inaccessible? Replace for free</button></div>`:''}`}</section></div>`)}
+function plan(v){if(v)state.plans[current.id]=v;else delete state.plans[current.id];$('#cal').hidden=!v;save();notify(v?'Date saved':'Date cleared')}
+function swap(free){
+let m=state.mail[active],r=current.r
+if(!m.open||m.done||!box().some(b=>b.key===active)||(!free&&m.used>=limit(r)))return
+let a=pick(r,m.seen)
+if(!a&&free)a=pick(r,[m.id])
+if(!a)return notify('No alternatives match. Adjust preferences in You.')
+if(!confirm(free?'Replace this unsuitable adventure without using a swap?':'Use one swap? This replaces the adventure and its planned date.'))return
+delete state.plans[m.id];if(!free)m.used++;m.id=a.id;m.open=false;if(!m.seen.includes(a.id))m.seen.push(a.id);save();go(0);document.querySelectorAll('.home .card')[r].scrollIntoView({block:'center'})}
+function checks(items,group,selected=[]){return items.map((item,i)=>`<label class="check"><input type="checkbox" name="${group}" value="${i}" ${selected.includes(i)?'checked':''}>${item}</label>`).join('')}
+function select(label,k,options){return `<label>${label}<select name="${k}">${options.map(o=>'<option '+(state[k]===o?'selected':'')+'>'+o+'</option>').join('')}</select></label>`}
 function profile(){
-show(`<div class="narrow"><div class="k">Make it yours</div><h1>What makes you tick?</h1><p>Pick interests to favour in new suggestions and swaps.</p>${cats.map((c,i)=>'<button class="chip '+(state.prefs.includes(i)?'on':'')+'" onclick="pref('+i+',this)">'+c+'</button>').join('')}<div class="banner yellow"><h2>The little manifesto.</h2><p>Be curious. Say yes occasionally. Get a little lost. Make something badly. Call people you love. Come home with stories.</p></div><button class="chip ${state.motion?'on':''}" onclick="state.motion=!state.motion;save();go(3)">${state.motion?'✓ ':''}Reduce motion</button><div class="stack"><h2>Your memories</h2>Saved in this browser on this device. Export a backup before clearing site data or moving devices.${btn('Export a backup',"download('Live-a-Little.json',JSON.stringify(state),'application/json')")}<label>Restore from a backup<input type="file" accept=".json" onchange="restore(this.files[0])"></label></div></div>`)}
-function pref(i,b){if(state.prefs.includes(i))state.prefs=state.prefs.filter(v=>v!==i);else state.prefs.push(i);b.classList.toggle('on');save()}
+show(`<div class="narrow"><div class="k">Make it yours</div><h1>What makes you tick?</h1><p>Choose as much or as little as you like. Changes apply to new letters and replacements.</p><form onsubmit="preferences(event)"><fieldset><legend>More of this</legend>${checks(cats,'prefs',state.prefs)}</fieldset><label>Home town or area (optional)<input name="place" value="${esc(state.place||'')}" placeholder="For example, Lewes"></label><p>Adding a home base favours local ideas and fills in your journal location. No GPS needed.</p>
+<label>Maximum spend per adventure<select name="budget">${budgets.map((b,i)=>'<option value="'+i+'" '+(state.budget===i?'selected':'')+'>'+costs[i]+' · '+b+'</option>').join('')}</select></label>
+${select('Who do you usually adventure with?','partner',['Either','Solo','With someone'])}
+${select('Include ideas for children?','kids',['No preference','Yes'])}
+${select('Appetite for adventure','pace',['A little of each','Gentle','Bold'])}
+<fieldset><legend>Accessibility preferences</legend>${checks(access,'needs',state.needs)}<p>These are keyword filters. Check each activity for your own needs. Unsuitable ideas can always be replaced for free.</p></fieldset>
+<fieldset><legend>Leave out these categories</legend>${checks(cats,'avoid',state.avoid)}</fieldset>
+<label>Other things to avoid<input name="words" value="${esc(state.words||'')}" placeholder="Camping, alcohol, heights"></label><label class="check"><input name="motion" type="checkbox" ${state.motion?'checked':''}>Reduce motion</label>
+<div class="stack"><button class="btn">Save preferences ${icon(4)}</button></div></form>
+<div class="banner yellow"><h2>Yours to keep.</h2><p>Photos and memories stay in this browser on this device. Save a private backup before clearing site data or changing devices. The app file contains all prompts.</p></div>
+<button class="chip" onclick="download('Live-a-Little.json',JSON.stringify(state),'application/json')">Export backup</button><label>Restore a backup<input type="file" accept=".json" onchange="restore(this.files[0])"></label></div>`)}
+function preferences(e){e.preventDefault();let f=new FormData(e.target),old=state
+state={...state,setup:true,budget:+f.get('budget'),motion:f.has('motion')}
+for(let k of ['place','words','partner','kids','pace'])state[k]=f.get(k).trim()
+for(let k of ['prefs','needs','avoid'])state[k]=f.getAll(k).map(Number)
+let empty=rates.filter((_,i)=>!pool(i,[]).length)
+if(empty.length&&!confirm('No matching '+empty.join(' or ')+' ideas. Keep these limits anyway?')){state=old;return}
+save();go(0)}
 async function restore(file){if(!file)return
-try{let s=JSON.parse(await file.text()),valid=id=>typeof id==='string'&&Object.hasOwn(by,id),date=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)
-if(!s.entries.every(e=>valid(e.id)&&date(e.date)&&typeof e.note==='string')||!s.fav.every(valid)||!s.prefs.every(i=>Number.isInteger(i)&&cats[i])||!Object.values(s.slots).every(valid)||!Object.entries(s.plans).every(([k,v])=>valid(k)&&date(v))||typeof s.motion!=='boolean'||Array.isArray(s.slots)||Array.isArray(s.plans))throw Error()
-if(confirm('Replace your current journal and settings with this backup?')){state=s;save();go(2)}}catch{notify('Please choose a valid Live a Little backup.')}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!current&&page===0&&slots.join()!=periods(new Date()).join())go(0)})
-go(0)
+try{let s=JSON.parse(await file.text())
+if(s.mail&&!Object.keys(s.mail).every(k=>/^[012]_\d{4}-\d\d-\d\d$/.test(k)))throw Error()
+if(confirm('Replace your current journal and settings with this backup?')){importState(s);save();go(2)}}catch{notify('Please select a valid backup.')}}
+let editAt=-1
+function record(i=-1){
+let e=state.entries[i]
+editAt=i;shots=[...(e?.shots||[])]
+if(e){current=by[e.id];active=e.key}
+show(`<div class="narrow"><button class="back" onclick="go(page)">← Back</button><div class="k">${current.t}</div><h1>${e?'Your memory.':'You lived a little.'}</h1>
+<form class="stack" onsubmit="finish(event)"><label>When<input name="date" type="date" required max="${dateKey(new Date())}" value="${esc(e?.date||dateKey(new Date()))}"></label>
+<label>Where<input name="place" value="${esc(e?.place??state.place??'')}" placeholder="Somewhere wonderful"></label>
+<label>Who was there?<input name="who" value="${esc(e?.who||'')}" placeholder="Just me"></label>
+<label>What will you remember?<textarea name="note" placeholder="I’ll never forget…">${esc(e?.note||'')}</textarea></label>
+<label>Photographs · up to three<input type="file" accept="image/*" multiple onchange="photos(this)"></label><div class="shots" id="shots"></div>
+<div>${checks(flags,'flags',e?.flags)}</div><label>Which country, if new?<input name="country" value="${esc(e?.country||'')}"></label>
+<button class="btn" id="submitEntry">${e?'Save changes':'Collect my stamp'} ${icon(4)}</button></form>
+${e?'<button class="link" onclick="removeEntry()">Delete entry</button>':''}</div>`);drawShots()}
+function drawShots(){$('#shots').innerHTML=shots.map((s,i)=>'<figure><img alt="Memory" src="'+s+'"><button class="link" onclick="shots.splice('+i+',1);drawShots()" type="button">Remove</button></figure>').join('')}
+async function photos(input){
+let button=$('#submitEntry');button.disabled=input.disabled=true
+try{for(let file of input.files){if(shots.length===3)break
+let img=await createImageBitmap(file),size=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas')
+c.width=img.width*size;c.height=img.height*size;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close()
+if(!button.isConnected)return
+shots.push(c.toDataURL('image/jpeg',.79));drawShots()}}
+catch{notify('This image could not be opened. Try JPEG or PNG.')}finally{input.value='';button.disabled=input.disabled=false}}
+function removeEntry(){if(confirm('Permanently remove this memory and its photos?')){state.entries.splice(editAt,1);if(state.mail[active])state.mail[active].done=false;save();go(2)}}
+function finish(event){
+event.preventDefault();let f=new FormData(event.target),e={id:current.id,key:active,shots,flags:f.getAll('flags').map(Number)}
+for(let k of ['date','place','who','note','country'])e[k]=f.get(k).trim()
+if(e.country&&!e.flags.includes(3))e.flags.push(3)
+if(editAt<0)state.entries.unshift(e);else state.entries[editAt]=e
+if(state.mail[active])state.mail[active].done=true
+delete state.plans[current.id];year=+e.date.slice(0,4);save();go(2)
+if(editAt<0){$('.stamp')?.classList.add('fresh');confetti()}}
+function scrap(e,full=true){
+let a=by[e.id]
+return `<article class="scrap"><div class="flex"><div><small>${fmt(new Date(e.date+'T12:00:00'))} · ${e.date.slice(0,4)}</small><h2>${a.t}</h2></div><div class="stamp center">${image(a)}<small>№ ${a.num+1}</small></div></div><div class="shots">${(e.shots||[]).map(s=>'<figure><img loading="lazy" src="'+s+'" alt="Scrapbook photograph"></figure>').join('')}</div><small>${[e.place,e.who,e.country].filter(Boolean).map(esc).join(' · ')}</small><p class="memory">${esc(e.note)}</p><button class="link" onclick="record(${state.entries.indexOf(e)})">Edit memory</button></article>`}
+const entries=()=>state.entries.filter(e=>+e.date.slice(0,4)===year).sort((a,b)=>b.date.localeCompare(a.date))
+function journal(){
+let list=entries(),years=[...new Set([new Date().getFullYear(),...state.entries.map(e=>+e.date.slice(0,4))])].sort((a,b)=>b-a)
+show(`<div class="narrow"><div class="k">My scrapbook</div><h1>Life, lately.</h1><div class="bar"><h2>${list.length} ${list.length===1?'memory':'memories'}</h2><select style="width:auto" aria-label="Year" onchange="year=+this.value;journal()">${years.map(y=>'<option '+(year===y?'selected':'')+'>'+y+'</option>').join('')}</select></div>
+${list.length?'<div class="flex noPrint">'+btn('Replay '+year,'review()')+'<button class="link" onclick="window.print()">Print book</button></div>'+list.map(e=>scrap(e)).join(''):'<div class="banner yellow"><h2>Your first blank page.</h2><p>Open a letter, have an adventure and collect your first stamp.</p></div>'+btn('Back to today','go(0)')}</div>`)}
+function review(n=0,play=true){
+clearTimeout(reelTimer)
+let list=entries().reverse(),countries=new Set(list.map(e=>e.country?.toLowerCase()).filter(Boolean))
+let stats=[[list.length,'adventures'],[0,1,2].map((k)=>[list.filter(e=>e.flags?.includes(k)).length,['firsts','visits to new places','reconnections'][k]]),[countries.size,'new countries named']].flatMap(a=>Array.isArray(a[0])?a:[a])
+let e=list[n-1],a=e&&by[e.id],last=n===list.length+1
+show(`<div class="narrow"><button class="back" onclick="go(2)">← Scrapbook</button><div class="reel center" style="${a?bg(a):'background:#2848ae;color:white'}"><small>${year} · Live a Little.</small>${!n?'<h1>This year you<br>lived a little.</h1><p>'+list.length+' stories to tell.</p>':last?'<div class="stats">'+stats.map(v=>'<div class="enter"><strong>'+v[0]+'</strong>'+v[1]+'</div>').join('')+'</div>':(e.shots?.length?'<img src="'+e.shots[0]+'" alt="Memory">':image(a))+'<h2>'+a.t+'</h2><small>'+fmt(new Date(e.date+'T12:00:00'))+' · '+esc(e.place||'')+'</small><div class="memory">'+esc(e.note.slice(0,180))+'</div>'}</div><div class="bar"><button class="link" onclick="review(${Math.max(n-1,0)},false)">Previous</button><button class="chip" onclick="review(${last?0:n},${!play||last})">${last?'Replay':play?'Pause':'Play'}</button><button class="link" onclick="review(${last?0:n+1},false)">Next</button></div><button class="link" onclick="review(${list.length+1},false)">See totals</button></div>`)
+if(!last&&play)reelTimer=setTimeout(()=>review(n+1),n?4800:2400)}
+start()
 </script>
 </body></html>
