@@ -2632,7 +2632,7 @@ function entry(mode='welcome'){
  <label>Password<input name="password" type="password" required minlength="12" maxlength="256" autocomplete="${signup?'new':'current'}-password" ${signup?'placeholder="At least 12 characters"':''}></label>
  <div class="loginError" role="alert"></div>
  <button class="btn">${signup?'Create account':'Log in'}</button></form>
- <div class="previewInfo">Beta · Use test data only. Your journal and photos are stored in Firebase.${signup?'':'<br><button class="link" type="button" onclick="recover(this)">Forgot password?</button>'}</div>`}</section></div>`
+ ${signup?'':'<div class="previewInfo"><button class="link" type="button" onclick="recover(this)">Forgot password?</button></div>'}`}</section></div>`
  const old=main.querySelector('.arrivalGrid')
  if(old){
   const next=document.createElement('template')
