@@ -722,6 +722,11 @@ header>svg{width:clamp(62px,20vw,86px);height:auto;flex-shrink:0}
 .enterForm input{display:block;background:#fffdf6;border:1px solid #939787;border-radius:9px;padding:14px;width:100%;font:16px Arial;margin-top:7px}
 .previewInfo{font-size:13px;color:#535d51;margin-top:14px;text-align:center}
 .loginError,.pickLikes small{color:#a53320}
+.pickLikes .guideChoice{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font:bold 17px Arial;color:#143a33;border:1px solid #143a33;background:transparent;border-radius:11px}
+.pickLikes .guideChoice:hover{background:#e8ecdf}
+.pickLikes p.hint{font:normal 15px/1.4 Arial,sans-serif;color:#46564e;margin:10px 0 18px}
+.pickLikes form>label{display:block;margin:16px 0 6px;font:bold 16px Arial}
+.pickLikes form select{width:100%;font-size:16px}
 .pickLikes{max-width:530px;margin:6vh auto 0}
 .likeList{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
 .likeList label{position:relative;margin:0}
@@ -2654,24 +2659,49 @@ async function authenticate(event,mode){
  btn.disabled=false
  }
 }
-function interests(){
- show(`<section class="helloText pickLikes"><small>Your first letter</small><h1>What takes your fancy?</h1>
- <p>Pick as many as you like. We’ll send you more of those adventures, with a few surprises along the way.</p>
+function weeklyTime(){
+ return `<label>Time for a weekly adventure<select name="weeklyMinutes">${[0,15,30,60,120].map(n=>'<option value="'+n+'" '+((state.weeklyMinutes||0)===n?'selected':'')+'>'+(n?'Up to '+(n<60?n+' minutes':n===60?'1 hour':'2 hours'):'Any length')+'</option>').join('')}</select></label>`
+}
+function interests(guided=false){
+ const choice=guided?`<button class="link" onclick="interests()">← Back</button>
+ <h1>A little guidance</h1>
+ <p>Only choose what matters to you. We’ll keep the adventure a surprise.</p>
  <form onsubmit="event.preventDefault();finishWelcome(this)">
- <div class="likeList">${[...cats.slice(0,8),'Books & poetry'].map((c,i)=>`<label><input type="checkbox" name="like" value="${i}"><span>${esc(c)}</span></label>`).join('')}</div>
- <button class="btn">See my adventures</button></form>
- <div class="switcher"><button class="link" onclick="finishWelcome()">Surprise me</button></div>
- <div class="switcher"><button class="link" onclick="logout()">Log out</button></div></section>`)
+ <label>Maximum spend per adventure<select name="budget"><option value="3">No limit</option>${[0,1,2].map(n=>'<option value="'+n+'">'+costs[n]+' · '+budgets[n]+'</option>').join('')}</select></label>
+ ${weeklyTime()}
+ ${select('Who do you prefer to go with?','partner',['Either','Solo','With someone'])}
+ <p class="hint">We’ll favour ideas that suit your company.</p>
+ <details class="prefGroup"><summary>Accessibility</summary>${checks(access,'needs',state.needs)}
+ <p class="hint">We filter by keywords. Check each idea suits your needs before you go.</p></details>
+ <button class="btn" type="submit">See my adventures ${icon(4)}</button></form>
+ <div class="switcher"><button class="link" onclick="finishWelcome()">Skip preferences and surprise me</button></div>`:
+ `<small>Your first adventure</small>
+ <h1>What kind of adventures would you like?</h1>
+ <p>You might fall for a dance you’ve never tried or a poem you’d never have picked. Leave the choice to us.</p>
+ <button class="btn" onclick="finishWelcome()">Surprise me ${icon(4)}</button>
+ <button class="guideChoice" onclick="interests(true)">A little guidance ${icon(4)}</button>
+ <p class="hint">Set a budget, tell us how much time you have or add accessibility preferences.</p>
+ <p class="hint">You can always swap an adventure or change your preferences in You.</p>`
+ show(`<section class="helloText pickLikes">${choice}<div class="switcher"><button class="link" onclick="logout()">Log out</button></div></section>`)
 }
+let savingWelcome=false
 async function finishWelcome(form){
- const likes=form?new FormData(form).getAll('like').map(Number):[]
- state.prefs=likes.filter(i=>i<8)
- state.moreBooks=likes.includes(8)
- state.setup=true
- if(await save())launch()
+ if(savingWelcome)return
+ const f=form?new FormData(form):null,old=state
+ state={...old,prefs:[],moreBooks:false,setup:true,budget:f?Number(f.get('budget')):3,weeklyMinutes:Number(f?.get('weeklyMinutes')||0),partner:f?.get('partner')||'Either',needs:f?f.getAll('needs').map(Number):[]}
+ if(f&&!pool(0,[]).length){state=old;notify('No weekly adventures match. Try changing the time or budget.');return}
+ savingWelcome=true
+ const buttons=main.querySelectorAll('button')
+ buttons.forEach(b=>b.disabled=true)
+ const ok=await save()
+ savingWelcome=false
+ if(ok)launch()
+ else{state=old;buttons.forEach(b=>b.disabled=false);notify('We couldn’t save your choices. Please try again.')}
 }
-
-
+function clearTopics(button){
+ button.form.querySelectorAll('[name="prefs"],[name="moreBooks"]').forEach(input=>input.checked=false)
+ button.textContent='All topics welcome · Save below'
+}
 function prepareJourney(){
  const frame=main.querySelector('.travelPrint .pic'),film=frame.querySelector('video')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -2777,6 +2807,10 @@ let day=r===4?special(now):null
 let avoid=(state.words||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean)
 let restricted=[/\b(walk\w*|hike\w*|stair\w*|danc\w*|climb\w*|stand\w*|hill\w*|trek\w*|cycle\w*|swim\w*|footpath\w*|running)\b/i,/sound|listen|song|hear|radio|music|phone|choir|opera|call |sing |concert|audio|voice/i,/watch|look|photo|draw|see |paint|read|film|colour|sketch|view|print|image|spot /i,/abroad|border|country|flight|overseas|holiday|hotel|travel|overnight/i]
 return all.filter(a=>{
+if(r===0&&state.weeklyMinutes){
+ const duration=/^(\d+) (min|hour)/.exec(a.h)
+ if(!duration||Number(duration[1])*(duration[2]==='hour'?60:1)>state.weeklyMinutes)return false
+}
 if((a.r!==r&&!(r===0&&a.r===3))||retired.has(a.num)||!inSeason(a,now))return false
 if((a.c===8||a.id==='edit-harvest'||a.num===7||a.num===368)&&state.noKitchen)return false
 if(a.r===3&&state.kitchen==='Ingredient challenge'&&a.place)return false
@@ -3380,9 +3414,9 @@ replaceFace(k)
 function checks(items,group,selected=[]){return items.map((item,i)=>`<label class="check"><input type="checkbox" name="${group}" value="${i}" ${selected.includes(i)?'checked':''}>${item}</label>`).join('')}
 function select(label,k,options){return `<label>${label}<select name="${k}">${options.map(o=>'<option '+(state[k]===o?'selected':'')+'>'+o+'</option>').join('')}</select></label>`}
 function profile(){
-show(`<div class="narrow account"><div class="loginBar"><span>${esc(account.email)}</span><button class="link" onclick="logout()">Log out</button></div>${passport()}<h2>Tailor your adventures.</h2><p>Tell us what you enjoy. We’ll keep the rest a surprise.</p><form onsubmit="preferences(event)"><details class="prefGroup"><summary>Interests &amp; home town</summary><fieldset><legend>More of this</legend>${checks(cats.slice(0,8),'prefs',state.prefs)}<label class="check"><input name="moreBooks" type="checkbox" ${state.moreBooks?'checked':''}>Books &amp; poetry</label></fieldset><label>Home town or area (optional)<input name="place" value="${esc(state.place||'')}" placeholder="For example, Lewes"></label><p>Adding a home base favours local ideas and fills in your journal location. No GPS needed.</p>
+show(`<div class="narrow account"><div class="loginBar"><span>${esc(account.email)}</span><button class="link" onclick="logout()">Log out</button></div>${passport()}<h2>Tailor your adventures.</h2><p>Leave your interests blank for a surprise. You can still set practical limits.</p><form onsubmit="preferences(event)"><details class="prefGroup"><summary>Interests &amp; home town</summary><fieldset><legend>More of this</legend>${checks(cats.slice(0,8),'prefs',state.prefs)}<label class="check"><input name="moreBooks" type="checkbox" ${state.moreBooks?'checked':''}>Books &amp; poetry</label><button type="button" class="link" onclick="clearTopics(this)">Surprise me · Clear favourite topics</button></fieldset><label>Home town or area (optional)<input name="place" value="${esc(state.place||'')}" placeholder="For example, Lewes"></label><p>Adding a home base favours local ideas and fills in your journal location. No GPS needed.</p>
 </details>
-<details class="prefGroup"><summary>Budget, company &amp; pace</summary><label>Maximum spend per adventure<select name="budget">${budgets.map((b,i)=>'<option value="'+i+'" '+(state.budget===i?'selected':'')+'>'+costs[i]+' · '+b+'</option>').join('')}</select></label>
+<details class="prefGroup"><summary>Budget, time, company &amp; pace</summary>${weeklyTime()}<label>Maximum spend per adventure<select name="budget">${budgets.map((b,i)=>'<option value="'+i+'" '+(state.budget===i?'selected':'')+'>'+costs[i]+' · '+b+'</option>').join('')}</select></label>
 ${select('Who do you usually adventure with?','partner',['Either','Solo','With someone'])}
 ${select('Include ideas for children?','kids',['No preference','Yes'])}
 ${select('Appetite for adventure','pace',['A little of each','Gentle','Bold'])}
@@ -3402,7 +3436,7 @@ ${select('Appetite for adventure','pace',['A little of each','Gentle','Bold'])}
 <button class="chip" onclick="download('Live-a-Little-Illustrated.json',JSON.stringify(state),'application/json')">Export backup</button><label>Restore a backup<input type="file" accept=".json" onchange="restore(this.files[0])"></label></details>
 </div>`)}
 function preferences(e){e.preventDefault();let f=new FormData(e.target),old=state
-state={...state,setup:true,seasons:f.get('seasons')||seasonChoices[0],moreBooks:f.has('moreBooks'),kitchen:f.get('kitchen'),skip:f.getAll('skip').map(Number),noKitchen:f.has('noKitchen'),budget:+f.get('budget'),motion:f.has('motion')}
+state={...state,setup:true,seasons:f.get('seasons')||seasonChoices[0],moreBooks:f.has('moreBooks'),kitchen:f.get('kitchen'),skip:f.getAll('skip').map(Number),noKitchen:f.has('noKitchen'),budget:+f.get('budget'),weeklyMinutes:+f.get('weeklyMinutes'),motion:f.has('motion')}
 for(let k of ['place','words','partner','kids','pace'])state[k]=f.get(k).trim()
 for(let k of ['prefs','needs','avoid'])state[k]=f.getAll(k).map(Number)
 let empty=rates.filter((_,i)=>!pool(i,[]).length)
